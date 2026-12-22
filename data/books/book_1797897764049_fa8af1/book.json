@@ -1,0 +1,24 @@
+{
+  "id": "book_1797897764049_fa8af1",
+  "title": "️مقدمات في الفرق والافتراق - عبد القادر صوفي-1_261005_144935",
+  "originalFilename": "ï¸ÙÙØ¯ÙØ§Øª ÙÙ Ø§ÙÙØ±Ù ÙØ§ÙØ§ÙØªØ±Ø§Ù - Ø¹Ø¨Ø¯ Ø§ÙÙØ§Ø¯Ø± ØµÙÙÙ-1_261005_144935.pdf",
+  "totalPages": 284,
+  "createdAt": "2026-12-22T00:02:44.053Z",
+  "updatedAt": "2026-12-22T00:31:06.351Z",
+  "status": "completed",
+  "options": {
+    "engine": "gemini",
+    "batchSize": 10,
+    "concurrency": 10,
+    "renderScale": 2,
+    "startPage": 1,
+    "endPage": 284,
+    "keepHarakat": true
+  },
+  "stats": {
+    "completed": 284,
+    "failed": 0,
+    "processing": 0,
+    "pending": 0
+  }
+}

@@ -1,0 +1,1025 @@
+{
+  "source": "fihris",
+  "pageOffset": 0,
+  "detectedAt": "2026-12-22T18:42:46.023Z",
+  "updatedAt": "2026-12-22T18:42:46.023Z",
+  "items": [
+    {
+      "id": "bab_1",
+      "title": "مقدمة",
+      "level": 1,
+      "startPage": 5,
+      "endPage": 10,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_2",
+      "title": "المُقَدِّمَةُ الأُولَى: التَّعْرِيفُ بِالفِرَقِ، وَأَهْدَافُ دِرَاسَتِهَا",
+      "level": 1,
+      "startPage": 11,
+      "endPage": 18,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_2_sub_1",
+      "title": "أولًا - التعريفُ بالفِرَقِ",
+      "level": 2,
+      "startPage": 11,
+      "endPage": 11,
+      "manualEndPage": false,
+      "parentId": "bab_2"
+    },
+    {
+      "id": "bab_2_sub_2",
+      "title": "التَّعْرِيفُ الشَّامِلُ للفِرَقِ الإِسْلَامِيَّةِ",
+      "level": 2,
+      "startPage": 12,
+      "endPage": 12,
+      "manualEndPage": false,
+      "parentId": "bab_2"
+    },
+    {
+      "id": "bab_2_sub_3",
+      "title": "أَهْلُ الافْتِرَاقِ عَلَى ثَلَاثَةِ أَحْوَالٍ",
+      "level": 2,
+      "startPage": 13,
+      "endPage": 13,
+      "manualEndPage": false,
+      "parentId": "bab_2"
+    },
+    {
+      "id": "bab_2_sub_4",
+      "title": "ثانيًا - أَهْدَافُ دِرَاسَةِ الفِرَقِ",
+      "level": 2,
+      "startPage": 13,
+      "endPage": 18,
+      "manualEndPage": false,
+      "parentId": "bab_2"
+    },
+    {
+      "id": "bab_3",
+      "title": "المُقَدِّمَةُ الثَّانِيَةُ: التَّحْذِيرُ مِنَ التَّفَرُّقِ",
+      "level": 1,
+      "startPage": 19,
+      "endPage": 26,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_3_sub_1",
+      "title": "أولًا: نصوصٌ من القرآن الكريم تحضُّ على لُزومِ الجماعة، وتُحذِّرُ مِن التَّفَرُّقِ",
+      "level": 2,
+      "startPage": 19,
+      "endPage": 23,
+      "manualEndPage": false,
+      "parentId": "bab_3"
+    },
+    {
+      "id": "bab_3_sub_2",
+      "title": "ثانيًا: نصوصٌ مِنَ السُّنَّةِ النَّبَوِيَّةِ تحضُّ على لُزومِ الجماعة، وتُحذِّرُ مِن التَّفَرُّقِ",
+      "level": 2,
+      "startPage": 24,
+      "endPage": 26,
+      "manualEndPage": false,
+      "parentId": "bab_3"
+    },
+    {
+      "id": "bab_4",
+      "title": "المُقَدِّمَةُ الثَّالِثَةُ: حديثُ الافتراق، وشيءٌ مِنْ مَسَائِلِهِ",
+      "level": 1,
+      "startPage": 27,
+      "endPage": 68,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_4_sub_1",
+      "title": "الحديثُ الذي رواه أبو هريرة رَضِيَ اللَّهُ عَنْهُ في افتراق الأُمَّةِ",
+      "level": 2,
+      "startPage": 27,
+      "endPage": 27,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_2",
+      "title": "الحديثُ الَّذِي رَوَاهُ أنسُ بنُ مالكٍ رَضِيَ اللَّهُ عَنْهُ في افتراق الأُمَّةِ",
+      "level": 2,
+      "startPage": 28,
+      "endPage": 28,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_3",
+      "title": "الحديثُ الَّذِي رَوَاهُ عَوْفُ بْنُ مالكٍ رَضِيَ اللَّهُ عَنْهُ في افتراق الأُمَّةِ",
+      "level": 2,
+      "startPage": 28,
+      "endPage": 28,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_4",
+      "title": "الحديثُ الَّذِي رَوَاهُ أبو أمامة؛ صُدي بن عجلان رَضِيَ اللَّهُ عَنْهُ في افتراق الأُمَّةِ",
+      "level": 2,
+      "startPage": 29,
+      "endPage": 29,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_5",
+      "title": "الحديثُ الَّذِي رَوَاهُ عَبْدُ اللَّهِ بْنُ عَمْرُو بن العاص رَضِيَ اللَّهُ عَنْهُ",
+      "level": 2,
+      "startPage": 29,
+      "endPage": 29,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_6",
+      "title": "ذِكْرُ أقوالِ عددٍ من المحقِّقين مِنْ أهل العلم في ثبوت هذا الحديث",
+      "level": 2,
+      "startPage": 30,
+      "endPage": 30,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_7",
+      "title": "حَدِيثُ الافتراق من معجزات رسولنا ﷺ، وهو إخبارٌ عَنْ غَيْبٍ سَيَقَعُ",
+      "level": 2,
+      "startPage": 31,
+      "endPage": 32,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_8",
+      "title": "المسألة الأولى: صِحَّةُ تحديدِ عَدَدِ فرق الأُمَّة بثلاثٍ وسبعين، دونَ تَعْيينِها",
+      "level": 2,
+      "startPage": 33,
+      "endPage": 33,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_9",
+      "title": "الأحاديث التي نصّت على (ثلاث وسبعين): هي أرجحُ من باقي الأحاديث؛ من حيث الصِحَّة، ومن حيث الكَثْرَة",
+      "level": 2,
+      "startPage": 33,
+      "endPage": 34,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_10",
+      "title": "لِمَاذَا كَانَ عَدَدُ الفِرَقِ الهَالِكَةِ فِي هَذِهِ الأُمَّةِ أَكْثَرَ مِنْه فِي بَقِيَّةِ الأُمَمِ؟",
+      "level": 2,
+      "startPage": 35,
+      "endPage": 39,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_11",
+      "title": "هَل نُعَيِّنُ الفِرَقَ الهَالِكَةَ؟",
+      "level": 2,
+      "startPage": 40,
+      "endPage": 40,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_12",
+      "title": "أُصُولُ الفِرَقِ الهَالِكَةِ أَرْبَعَةٌ: القَدَرِيَّةُ، وَالمُرْجِئَةُ، وَالشِّيْعَةُ، وَالخَوَارِجُ",
+      "level": 2,
+      "startPage": 40,
+      "endPage": 42,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_13",
+      "title": "صَاحِبُ السُّنَّةِ مَنْ كَانَ بَرِيئًا مِنْ هَذِهِ الأهْوَاءِ الأَرْبَعَةِ",
+      "level": 2,
+      "startPage": 43,
+      "endPage": 44,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_14",
+      "title": "خَطَأُ مَنْ حَاوَلَ تَحْدِيدَ الفِرَقِ الهَالِكَةِ، وتسميتها",
+      "level": 2,
+      "startPage": 45,
+      "endPage": 45,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_15",
+      "title": "المَسْأَلَةُ الثَّانِيَةُ: المرادُ بالفرقةِ النَّاجيةِ",
+      "level": 2,
+      "startPage": 46,
+      "endPage": 48,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_16",
+      "title": "ما المراد بـ«الجماعة» في أحاديث الافتراق؟",
+      "level": 2,
+      "startPage": 49,
+      "endPage": 52,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_17",
+      "title": "أقوال أخرى في تحديد المراد بالفرقة الناجية",
+      "level": 2,
+      "startPage": 53,
+      "endPage": 54,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_18",
+      "title": "ما هي صفاتُ الفرقةِ النَّاجِيَةِ؟",
+      "level": 2,
+      "startPage": 55,
+      "endPage": 56,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_19",
+      "title": "المَسْأَلَةُ الثَّالِثَةُ: المرادُ بالفرق المذمومة: الفرق المختلفة في الأصول، لا في الفروع",
+      "level": 2,
+      "startPage": 57,
+      "endPage": 57,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_20",
+      "title": "المَسْأَلَةُ الرَّابِعَةُ: علاماتُ الفِرَقِ الهَالِكَةِ",
+      "level": 2,
+      "startPage": 58,
+      "endPage": 62,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_21",
+      "title": "المَسْأَلَةُ الخَامِسَةُ: هل الفرقُ الهالكةُ كافرةٌ؟",
+      "level": 2,
+      "startPage": 63,
+      "endPage": 65,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_22",
+      "title": "إذا لم تكن الفرقُ الهالكةُ كافرةً، فما معنى قوله ﷺ: « كُلُّهَا فِي النَّارِ »؟",
+      "level": 2,
+      "startPage": 66,
+      "endPage": 66,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_4_sub_23",
+      "title": "كلامُ الشاطبيِّ رَحِمَهُ اللَّهُ في معنى قوله ﷺ: « كُلُّهَا فِي النَّارِ »",
+      "level": 2,
+      "startPage": 66,
+      "endPage": 68,
+      "manualEndPage": false,
+      "parentId": "bab_4"
+    },
+    {
+      "id": "bab_5",
+      "title": "المقَدِّمَةُ الرَّابِعَةُ: أسبابُ نشأةِ الفِرَقِ",
+      "level": 1,
+      "startPage": 69,
+      "endPage": 93,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_5_sub_1",
+      "title": "السَّبَبُ الأَوَّلُ: الغُلُوُّ",
+      "level": 2,
+      "startPage": 69,
+      "endPage": 70,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_5_sub_2",
+      "title": "السَّبَبُ الثَّانِي: الثَّقَافَاتُ، والدِّيَانَاتُ الأَجْنَبِيَّةُ",
+      "level": 2,
+      "startPage": 71,
+      "endPage": 71,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_5_sub_3",
+      "title": "أَوَّلُ مَنْ بَدَرَ بُدُورَ الشِّيْعَةِ رَجُلٌ يهوديُّ",
+      "level": 2,
+      "startPage": 72,
+      "endPage": 73,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_5_sub_4",
+      "title": "مَقَالَاتُ التَّعْطِيلِ أُخِذَتْ عن تَلَامِذَةِ اليهود، والمشركينَ، وضُلَّالِ الصَّابئِين",
+      "level": 2,
+      "startPage": 74,
+      "endPage": 76,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_5_sub_5",
+      "title": "القَدَرِيَّةُ أَصْلُهَا من النَّصَارَى",
+      "level": 2,
+      "startPage": 77,
+      "endPage": 78,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_5_sub_6",
+      "title": "السَّبَبُ الثَّالِثُ: تَعْرِيبُ كُتُبِ الفلاسفةِ",
+      "level": 2,
+      "startPage": 79,
+      "endPage": 79,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_5_sub_7",
+      "title": "السَّبَبُ الرَّابِعُ: تَحْكِيمُ العَقْلِ فِي أُمُورِ العَقِيدَةِ",
+      "level": 2,
+      "startPage": 80,
+      "endPage": 83,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_5_sub_8",
+      "title": "تعارضُ النَّصِّ الصَّرِيحِ؛ مِنَ الكِتَابِ وَالسُّنَّةِ، مَعَ العَقْلِ الصَّحِيحِ، غيرُ مُتَصَوَّرٍ أصلاً، بلْ هُو مُستحيلٌ",
+      "level": 2,
+      "startPage": 84,
+      "endPage": 84,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_5_sub_9",
+      "title": "السَّبَبُ الخَامِسُ: الجَهْلُ، والابْتِعَادُ عَنِ الكِتَابِ وَالسُّنَّةِ",
+      "level": 2,
+      "startPage": 85,
+      "endPage": 85,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_5_sub_10",
+      "title": "الخَوَارِجُ أَتَوا مِنْ قِبَلِ جَهْلِهِمْ، وَقِلَّةِ عِلْمِهِمْ",
+      "level": 2,
+      "startPage": 86,
+      "endPage": 86,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_5_sub_11",
+      "title": "ظُهُورُ البِدعِ والنِّفَاقِ بِحَسَبِ البُعْدِ عَنِ السُّنَنِ والإِيمَانِ",
+      "level": 2,
+      "startPage": 86,
+      "endPage": 86,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_5_sub_12",
+      "title": "السَّبَبُ السَّادِسُ: التَّأْوِيلُ الفَاسِدُ",
+      "level": 2,
+      "startPage": 87,
+      "endPage": 87,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_5_sub_13",
+      "title": "تحريفُ الكَلِمِ عَنْ مواضِعِهِ، هو طريقُ أهلِ الضَّلالِ، والبدعِ",
+      "level": 2,
+      "startPage": 88,
+      "endPage": 90,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_5_sub_14",
+      "title": "السَّبَبُ السَّابِعُ: اتِّبَاعُ الأهْوَاءِ",
+      "level": 2,
+      "startPage": 91,
+      "endPage": 93,
+      "manualEndPage": false,
+      "parentId": "bab_5"
+    },
+    {
+      "id": "bab_6",
+      "title": "المقدِّمَةُ الخَامِسَةُ: تاريخُ ظُهُورِ الفِرَقِ",
+      "level": 1,
+      "startPage": 94,
+      "endPage": 109,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_6_sub_1",
+      "title": "البِدْعَةُ كُلَّمَا كَانَتْ أَظْهَرَ مُخَالَفَةً لِلرَّسُولِ، يَتَأَخَّرُ ظُهُورُهَا",
+      "level": 2,
+      "startPage": 94,
+      "endPage": 94,
+      "manualEndPage": false,
+      "parentId": "bab_6"
+    },
+    {
+      "id": "bab_6_sub_2",
+      "title": "أَوَّلُ خِلافٍ وافْتِرَاقٍ وَقَعَ فِي هَذِهِ الأُمَّةِ، كَانَ منَ (الخَوَارِجِ)",
+      "level": 2,
+      "startPage": 95,
+      "endPage": 95,
+      "manualEndPage": false,
+      "parentId": "bab_6"
+    },
+    {
+      "id": "bab_6_sub_3",
+      "title": "بَعْدَ ظُهُورِ بِدْعَةِ الخوارج، ظَهَرَتْ بِدْعَةُ (الشِّيعَةِ)",
+      "level": 2,
+      "startPage": 96,
+      "endPage": 98,
+      "manualEndPage": false,
+      "parentId": "bab_6"
+    },
+    {
+      "id": "bab_6_sub_4",
+      "title": "ظهورُ الرَّافِضة في خلافة هشام بن عبد الملك",
+      "level": 2,
+      "startPage": 99,
+      "endPage": 100,
+      "manualEndPage": false,
+      "parentId": "bab_6"
+    },
+    {
+      "id": "bab_6_sub_5",
+      "title": "ظهورُ (القَدَرِيَّةِ)، في أواخر عصر الصَّحَابَةِ",
+      "level": 2,
+      "startPage": 101,
+      "endPage": 101,
+      "manualEndPage": false,
+      "parentId": "bab_6"
+    },
+    {
+      "id": "bab_6_sub_6",
+      "title": "أَحْدَثَ الإِرْجَاءَ قَوْمٌ قَصْدُهُمْ جَعْلُ أَهْلِ القِبْلَةِ كُلِّهِمْ مُؤْمِنِينَ",
+      "level": 2,
+      "startPage": 102,
+      "endPage": 102,
+      "manualEndPage": false,
+      "parentId": "bab_6"
+    },
+    {
+      "id": "bab_6_sub_7",
+      "title": "(الجَهْمِيَّةُ) أَوَّلُ مَنْ أَظْهَرَ مَقَالَةَ التَّعْطِيلِ فِي الإِسْلَامِ",
+      "level": 2,
+      "startPage": 103,
+      "endPage": 103,
+      "manualEndPage": false,
+      "parentId": "bab_6"
+    },
+    {
+      "id": "bab_6_sub_8",
+      "title": "(المُعْتَزِلَةُ) ظَهَرَتْ بِسَبَبِ مَسْأَلَةِ الفَاسِقِ المِلِّيِّ",
+      "level": 2,
+      "startPage": 104,
+      "endPage": 106,
+      "manualEndPage": false,
+      "parentId": "bab_6"
+    },
+    {
+      "id": "bab_6_sub_9",
+      "title": "(الكُلابِيَّةُ) نَبَغُوا فِي أواخر عَصْرِ الإِمَامِ أحمدَ",
+      "level": 2,
+      "startPage": 107,
+      "endPage": 107,
+      "manualEndPage": false,
+      "parentId": "bab_6"
+    },
+    {
+      "id": "bab_6_sub_10",
+      "title": "انفراد (الكَرَّامِيَّةِ) بقولٍ مُنْكَرٍ فِي مُسَمَّى الإِيمانِ",
+      "level": 2,
+      "startPage": 108,
+      "endPage": 108,
+      "manualEndPage": false,
+      "parentId": "bab_6"
+    },
+    {
+      "id": "bab_6_sub_11",
+      "title": "ظهور (الصُّوفِيَّةِ) فِي القَرْنِ الثَّاني الهجريِّ",
+      "level": 2,
+      "startPage": 109,
+      "endPage": 109,
+      "manualEndPage": false,
+      "parentId": "bab_6"
+    },
+    {
+      "id": "bab_7",
+      "title": "المقدِّمَةُ السَّادِسَةُ: مَعْرِفَةُ دَقَائِقِ أَخْبَارِ الفِرَقِ، وَدَقَائِقِ مُعْتَقَدَاتِهَا",
+      "level": 1,
+      "startPage": 110,
+      "endPage": 122,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_7_sub_1",
+      "title": "الشِّيعَةُ الأُولَى لَمْ يُظْهِرْ مِنْهَا تَنَقُّصٌ لِأَبِي بَكْرٍ وَعُمَرَ، وَلَا فِيهَا مَنْ يُقَدِّمُ عَلِيًّا عَلَى أَبِي بَكْرٍ وَعُمَرَ. وَلَا كَانَ سَبُّ عُثْمَانَ شَائِعًا فِيهَا",
+      "level": 2,
+      "startPage": 110,
+      "endPage": 110,
+      "manualEndPage": false,
+      "parentId": "bab_7"
+    },
+    {
+      "id": "bab_7_sub_2",
+      "title": "حُدُوثُ الشِّيعَةِ الغَالِيَةِ فِي أَيَّامِ عَلِيٍّ ا، مَعَ إِخْفَاءِ قَوْلِهِمْ",
+      "level": 2,
+      "startPage": 111,
+      "endPage": 111,
+      "manualEndPage": false,
+      "parentId": "bab_7"
+    },
+    {
+      "id": "bab_7_sub_3",
+      "title": "ظُهُورُ التَّكَلُّمِ بِالرَّفْضِ فِي زَمَنِ عَلِيٍّ. لَكِنْ لَمْ يَجْتَمِعُوا وَيَصِيرُ لَهُمْ قُوَّةٌ، إِلَّا بَعْدَ مَقْتَلِ الحُسَيْنِ",
+      "level": 2,
+      "startPage": 111,
+      "endPage": 111,
+      "manualEndPage": false,
+      "parentId": "bab_7"
+    },
+    {
+      "id": "bab_7_sub_4",
+      "title": "الرَّافِضَةُ عُرِفُوا بِعِمَارَةِ المَشَاهِدِ؛ بالبناءِ، والعُكُوفِ، والزِّيَارَةِ، ونحوِهَا",
+      "level": 2,
+      "startPage": 112,
+      "endPage": 113,
+      "manualEndPage": false,
+      "parentId": "bab_7"
+    },
+    {
+      "id": "bab_7_sub_5",
+      "title": "الخَوَارِجُ الحَرُورِيَّةُ كَانُوا أَوَّلَ أَهْلِ الأهْوَاءِ خُرُوجًا عَنْ السُّنَّةِ وَالجَمَاعَةِ",
+      "level": 2,
+      "startPage": 114,
+      "endPage": 115,
+      "manualEndPage": false,
+      "parentId": "bab_7"
+    },
+    {
+      "id": "bab_7_sub_6",
+      "title": "أَوَّلُ مَنْ عُرِفَ عَنْهُ فِي الإِسْلَامِ أَنَّهُ أَنْكَرَ أَنَّ اللَّهَ يَتَكَلَّمُ، وَأَنَّ اللَّهَ يُحِبُّ عِبَادَهُ: الجَعْدُ بْنُ دِرْهَمٍ",
+      "level": 2,
+      "startPage": 116,
+      "endPage": 116,
+      "manualEndPage": false,
+      "parentId": "bab_7"
+    },
+    {
+      "id": "bab_7_sub_7",
+      "title": "أَوَّلُ مَنْ تَكَلَّمَ بِالقَدَرِ مَعْبَدُ الجُهَنِيُّ",
+      "level": 2,
+      "startPage": 117,
+      "endPage": 117,
+      "manualEndPage": false,
+      "parentId": "bab_7"
+    },
+    {
+      "id": "bab_7_sub_8",
+      "title": "أَوَّلُ مَنْ عُرِفَ عَنْهُ فِي الإِسْلَامِ أَنَّهَ قَالَ: إِنَّ العَبْدَ لَيْسَ بِفَاعِلٍ: الجَهْمُ بْنُ صَفْوَانَ",
+      "level": 2,
+      "startPage": 117,
+      "endPage": 117,
+      "manualEndPage": false,
+      "parentId": "bab_7"
+    },
+    {
+      "id": "bab_7_sub_9",
+      "title": "بَدْءُ ظُهُورِ التَّشْبِيهِ فِي الإِسْلَامِ مِنْ الرَّوَافِضِ",
+      "level": 2,
+      "startPage": 109,
+      "endPage": 117,
+      "manualEndPage": false,
+      "parentId": "bab_7"
+    },
+    {
+      "id": "bab_7_sub_10",
+      "title": "أَوَّلُ مَنْ عُرِفَ فِي الإِسْلَامِ أَنَّهُ جَعَلَ مُسَمَّى الكَلَامِ المَعْنَى فَقَطْ، هُوَ عَبْدُ اللَّهِ ابْنُ سَعِيدِ بْنِ كِلَابٍ",
+      "level": 2,
+      "startPage": 118,
+      "endPage": 120,
+      "manualEndPage": false,
+      "parentId": "bab_7"
+    },
+    {
+      "id": "bab_7_sub_11",
+      "title": "أَوَّلُ مَنْ وَضَعَ أَحَادِيثَ السَّفَرِ لِزِيَارَةِ المَشَاهِدِ الَّتِي عَلَى القُبُورِ: أَهْلُ البِدْعَةِ؛ مِنْ الرَّافِضَةِ",
+      "level": 2,
+      "startPage": 121,
+      "endPage": 122,
+      "manualEndPage": false,
+      "parentId": "bab_7"
+    },
+    {
+      "id": "bab_8",
+      "title": "المَقَدِّمَةُ السَّابِعَةُ: مَعْرِفَةُ أُمُورٍ أُخْرَى تَتَصَلَّ بِأَحْوَالِ الفِرَقِ",
+      "level": 1,
+      "startPage": 123,
+      "endPage": 139,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_8_sub_1",
+      "title": "الفَرْعُ الأَوَّلُ: مَعْرِفَةُ الفِرَقِ المُنْدَرِجَةِ تَحْتَ كُلِّ فِرْقَةٍ",
+      "level": 2,
+      "startPage": 123,
+      "endPage": 123,
+      "manualEndPage": false,
+      "parentId": "bab_8"
+    },
+    {
+      "id": "bab_8_sub_2",
+      "title": "الفَرْعُ الثَّانِي: مَعْرِفَةُ مَوَاقِفِ الفِرَقِ المُتَشَابِهَةِ",
+      "level": 2,
+      "startPage": 124,
+      "endPage": 124,
+      "manualEndPage": false,
+      "parentId": "bab_8"
+    },
+    {
+      "id": "bab_8_sub_3",
+      "title": "1 - الإِعْرَاضُ عَنْ سُنَّةِ النَّبِيِّ",
+      "level": 2,
+      "startPage": 124,
+      "endPage": 124,
+      "manualEndPage": false,
+      "parentId": "bab_8"
+    },
+    {
+      "id": "bab_8_sub_4",
+      "title": "2 - كِتْمَانُ النُّصُوصِ الشَّرْعِيَّةِ الَّتِي تُخَالِفُهُمْ، وَبُغْضُهَا",
+      "level": 2,
+      "startPage": 125,
+      "endPage": 125,
+      "manualEndPage": false,
+      "parentId": "bab_8"
+    },
+    {
+      "id": "bab_8_sub_5",
+      "title": "3- مُفَارَقَةُ جَمَاعَةِ المُسْلِمِينَ، وَاسْتِحْلَالُ دِمَائِهِمْ، وَأَمْوَالِهِمْ",
+      "level": 2,
+      "startPage": 126,
+      "endPage": 126,
+      "manualEndPage": false,
+      "parentId": "bab_8"
+    },
+    {
+      "id": "bab_8_sub_6",
+      "title": "4- لَا يَرَوْنَ جَوَازَ الصَّلَاةِ إِلَّا خَلْفَ مَنْ وَافَقَهُمْ",
+      "level": 2,
+      "startPage": 126,
+      "endPage": 126,
+      "manualEndPage": false,
+      "parentId": "bab_8"
+    },
+    {
+      "id": "bab_8_sub_7",
+      "title": "٥- نَبْزُ أَهْلِ السُّنَّةِ بِالأَلْقَابِ، وَأَسْمَاءِ، ابْتَدَعُوهَا؛ بِقَصْدِ التَّنْفِيرِ مِنْهُمْ، وَالتَّشْنِيعِ عَلَيْهِمْ، وَعَلَى مَذَاهِبِهِمْ",
+      "level": 2,
+      "startPage": 127,
+      "endPage": 127,
+      "manualEndPage": false,
+      "parentId": "bab_8"
+    },
+    {
+      "id": "bab_8_sub_8",
+      "title": "6- تَقْدِيمُ العَقْلِ والرَّأْيِ عَلَى النُّصُوصِ الشَّرْعِيَّةِ",
+      "level": 2,
+      "startPage": 128,
+      "endPage": 128,
+      "manualEndPage": false,
+      "parentId": "bab_8"
+    },
+    {
+      "id": "bab_8_sub_9",
+      "title": "الفَرْعُ الثَّالِثُ: مَعْرِفَةُ شُبُهَاتِ الفِرَقِ",
+      "level": 2,
+      "startPage": 128,
+      "endPage": 133,
+      "manualEndPage": false,
+      "parentId": "bab_8"
+    },
+    {
+      "id": "bab_8_sub_10",
+      "title": "حُجَّةُ التَّشْبِيهِ",
+      "level": 2,
+      "startPage": 134,
+      "endPage": 135,
+      "manualEndPage": false,
+      "parentId": "bab_8"
+    },
+    {
+      "id": "bab_8_sub_11",
+      "title": "حُجَّةُ الأَعْرَاضِ",
+      "level": 2,
+      "startPage": 136,
+      "endPage": 137,
+      "manualEndPage": false,
+      "parentId": "bab_8"
+    },
+    {
+      "id": "bab_8_sub_12",
+      "title": "زَعْمُهُمْ أَنَّ الإِيمَانَ شَيْءٌ وَاحِدٌ، لَا يَتَبَعَّضُ",
+      "level": 2,
+      "startPage": 138,
+      "endPage": 139,
+      "manualEndPage": false,
+      "parentId": "bab_8"
+    },
+    {
+      "id": "bab_9",
+      "title": "المُقَدِّمَةُ الثَّامِنَةُ: مَعْرِفَةُ الأَحْكَامِ المُتَعَلِّقَةِ بِالفِرَقِ",
+      "level": 1,
+      "startPage": 140,
+      "endPage": 189,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_9_sub_1",
+      "title": "المَسْأَلَةُ الأُولَى: حُكْمُ الصَّلَاةِ خَلْفَهُمْ",
+      "level": 2,
+      "startPage": 144,
+      "endPage": 151,
+      "manualEndPage": false,
+      "parentId": "bab_9"
+    },
+    {
+      "id": "bab_9_sub_2",
+      "title": "المَسْأَلَةُ الثَّانِيَةُ: حُكْمُ مُنَاكَحَتِهِمْ، وَأَكْلِ ذَبَائِحِهِمْ",
+      "level": 2,
+      "startPage": 152,
+      "endPage": 154,
+      "manualEndPage": false,
+      "parentId": "bab_9"
+    },
+    {
+      "id": "bab_9_sub_3",
+      "title": "المَسْأَلَةُ الثَّالِثَةُ: حُكْمُ شُهُودِ جَنَائِزِهِمْ، وَمُوَارَاتِهِمْ",
+      "level": 2,
+      "startPage": 155,
+      "endPage": 157,
+      "manualEndPage": false,
+      "parentId": "bab_9"
+    },
+    {
+      "id": "bab_9_sub_4",
+      "title": "المَسْأَلَةُ الرَّابِعَةُ: حُكْمُ النَّظَرِ فِي كُتُبِهِمْ، وَأَخْذِ العِلْمِ عَنْهُمْ",
+      "level": 2,
+      "startPage": 158,
+      "endPage": 161,
+      "manualEndPage": false,
+      "parentId": "bab_9"
+    },
+    {
+      "id": "bab_9_sub_5",
+      "title": "المَسْأَلَةُ الخَامِسَةُ: حُكْمُ قَبُولِ شَهَادَتِهِمْ، وَرِوَايَةِ أَحَادِيثِهِمْ",
+      "level": 2,
+      "startPage": 162,
+      "endPage": 166,
+      "manualEndPage": false,
+      "parentId": "bab_9"
+    },
+    {
+      "id": "bab_9_sub_6",
+      "title": "المَسْأَلَةُ السَّادِسَةُ: عُقُوبَاتُ المُبْتَدِعِ، وَحُكْمُ تَوْبَتِهِ",
+      "level": 2,
+      "startPage": 167,
+      "endPage": 168,
+      "manualEndPage": false,
+      "parentId": "bab_9"
+    },
+    {
+      "id": "bab_9_sub_7",
+      "title": "الفَرْعُ الأَوَّلُ: عُقُوبَاتُ المُبْتَدِعِ",
+      "level": 2,
+      "startPage": 169,
+      "endPage": 173,
+      "manualEndPage": false,
+      "parentId": "bab_9"
+    },
+    {
+      "id": "bab_9_sub_8",
+      "title": "الفَرْعُ الثَّانِي: تَوْبَةُ المُبْتَدِعِ",
+      "level": 2,
+      "startPage": 174,
+      "endPage": 175,
+      "manualEndPage": false,
+      "parentId": "bab_9"
+    },
+    {
+      "id": "bab_9_sub_9",
+      "title": "اللَّهُ جَعَلَ لَمْ يُغْلِقْ بَابَ التَّوْبَةِ أَمَامَ أَئِمَّةِ الكُفْرِ، بَلْ أَبْقَاهُ مَفْتُوحًا",
+      "level": 2,
+      "startPage": 176,
+      "endPage": 176,
+      "manualEndPage": false,
+      "parentId": "bab_9"
+    },
+    {
+      "id": "bab_9_sub_10",
+      "title": "الفَرْعُ الثَّالِثُ: التَّفْرِيقُ بَيْنَ مَا كَانَ مِنَ البِدَعِ كُفْرًا، وَمَا كَانَ دُونَ ذَلِكَ",
+      "level": 2,
+      "startPage": 176,
+      "endPage": 178,
+      "manualEndPage": false,
+      "parentId": "bab_9"
+    },
+    {
+      "id": "bab_9_sub_11",
+      "title": "حُكْمُ العُلَمَاءِ عَلَى عَدَدٍ مِنَ الفِرَقِ؛ بِأَنَّهَا لَيْسَتْ مِنْ فِرَقِ الأُمَّةِ",
+      "level": 2,
+      "startPage": 179,
+      "endPage": 183,
+      "manualEndPage": false,
+      "parentId": "bab_9"
+    },
+    {
+      "id": "bab_9_sub_12",
+      "title": "الحُكْمُ عَلَى بَعْضِ الفِرَقِ بالكُفْرِ، أَوْ عَلَى مَقالاتِها بِأَنَّها كُفْرِيَّةٌ شَيْءٌ، والحُكْمُ عَلَى القَائِلِ أَوْ الفَاعِلِ شَيْءٌ آخَرُ",
+      "level": 2,
+      "startPage": 184,
+      "endPage": 189,
+      "manualEndPage": false,
+      "parentId": "bab_9"
+    },
+    {
+      "id": "bab_10",
+      "title": "المُقَدِّمَةُ التَّاسِعَةُ: المَنْهَجُ العِلْمِيُّ المُتَّبَعُ فِي دَعْوَةِ الفِرَقِ",
+      "level": 1,
+      "startPage": 190,
+      "endPage": 237,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_10_sub_1",
+      "title": "المسألة الأولى: اليقينُ بأحقِّيَّةِ عقيدةِ أهل السُّنَّة والجماعة",
+      "level": 2,
+      "startPage": 191,
+      "endPage": 193,
+      "manualEndPage": false,
+      "parentId": "bab_10"
+    },
+    {
+      "id": "bab_10_sub_2",
+      "title": "المسألةُ الثَّانيةُ: الاعتمادُ على الكِتَابِ والسُّنَّةِ، والانطلاقُ منهما",
+      "level": 2,
+      "startPage": 194,
+      "endPage": 196,
+      "manualEndPage": false,
+      "parentId": "bab_10"
+    },
+    {
+      "id": "bab_10_sub_3",
+      "title": "المسألةُ الثَّالثةُ: الاعتمادُ على فَهْمِ السَّلَفِ الصَّالِحِ هُ",
+      "level": 2,
+      "startPage": 197,
+      "endPage": 197,
+      "manualEndPage": false,
+      "parentId": "bab_10"
+    },
+    {
+      "id": "bab_10_sub_4",
+      "title": "المسألةُ الرَّابعةُ: التَّرْكِيزُ فِي الرَّدِّ على رؤوسِ الفِرَقِ",
+      "level": 2,
+      "startPage": 198,
+      "endPage": 201,
+      "manualEndPage": false,
+      "parentId": "bab_10"
+    },
+    {
+      "id": "bab_10_sub_5",
+      "title": "المسألة الخامسةُ: التَّنَزُّلُ مَعَ المخالفين، ومخاطَبَتُهُمْ باصْطِلاحِهِمْ؛ حينَ دعوتِهِمْ، والرَّدُّ عَلَيْهِمْ",
+      "level": 2,
+      "startPage": 202,
+      "endPage": 205,
+      "manualEndPage": false,
+      "parentId": "bab_10"
+    },
+    {
+      "id": "bab_10_sub_6",
+      "title": "المسألة السَّادسةُ: التَّرْكِيزُ على ما فِي أقوالِ الفِرَقِ مِنَ التَّنَاقُضِ",
+      "level": 2,
+      "startPage": 206,
+      "endPage": 210,
+      "manualEndPage": false,
+      "parentId": "bab_10"
+    },
+    {
+      "id": "bab_10_sub_7",
+      "title": "مِنْ أعظَمِ ما يُبَيِّنُ تناقُضَ الفِرَقِ: ما يُستَفَادُ مِنْ أقوالِ كُلِّ فرقةٍ فِي بَيانِ فَسَادِ قَوْلِ الفِرْقَةِ الأُخْرَى",
+      "level": 2,
+      "startPage": 211,
+      "endPage": 211,
+      "manualEndPage": false,
+      "parentId": "bab_10"
+    },
+    {
+      "id": "bab_10_sub_8",
+      "title": "يُستَفَادُ مِنْ رُجُوعِ بعضِ المخالفينَ، في الرَّدِّ عَلَى الآخَرِينَ",
+      "level": 2,
+      "startPage": 212,
+      "endPage": 214,
+      "manualEndPage": false,
+      "parentId": "bab_10"
+    },
+    {
+      "id": "bab_10_sub_9",
+      "title": "المسألةُ السَّابعةُ: التَّرْكِيزُ على هَدْمِ القواعدِ والأُسسِ الَّتِي بُنِيَتْ عَلَيْهَا معتقداتُ الفِرَقِ",
+      "level": 2,
+      "startPage": 215,
+      "endPage": 217,
+      "manualEndPage": false,
+      "parentId": "bab_10"
+    },
+    {
+      "id": "bab_10_sub_10",
+      "title": "المسألةُ الثَّامنةُ: إلزامُ المُخَالِفِينَ بِظَاهِرِ أقوالِهِمْ",
+      "level": 2,
+      "startPage": 218,
+      "endPage": 221,
+      "manualEndPage": false,
+      "parentId": "bab_10"
+    },
+    {
+      "id": "bab_10_sub_11",
+      "title": "المسألَةُ التَّاسِعَةُ: مُراعاةُ المصالح والمفاسد أثْنَاءَ دَعْوَةِ الفِرَقِ",
+      "level": 2,
+      "startPage": 222,
+      "endPage": 225,
+      "manualEndPage": false,
+      "parentId": "bab_10"
+    },
+    {
+      "id": "bab_10_sub_12",
+      "title": "مِنْ مَقَاصِدِ الشَّرِيعَةِ: تحقِيقُ وُحْدَةِ المسلمين، وتأليفُ قُلُوبِهِمْ، وجَمْعُ كَلِمَتِهِمْ، وسَدُّ كُلِّ بابٍ يُؤَدِّي للتَّفَرُّقِ، والاختلافِ، والتَّنازُعِ",
+      "level": 2,
+      "startPage": 226,
+      "endPage": 237,
+      "manualEndPage": false,
+      "parentId": "bab_10"
+    },
+    {
+      "id": "bab_11",
+      "title": "الخاتمة",
+      "level": 1,
+      "startPage": 238,
+      "endPage": 242,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_12",
+      "title": "فهرس المصادر والمراجع",
+      "level": 1,
+      "startPage": 243,
+      "endPage": 278,
+      "manualEndPage": false,
+      "parentId": null
+    }
+  ]
+}
