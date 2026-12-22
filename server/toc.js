@@ -650,6 +650,72 @@ export function extractSectionContent(bookId, item, totalPages, options = {}) {
   };
 }
 
+// Build combined text for multiple selected Bab / Sub Bab items (deduplicating overlapping pages)
+export function extractMultiSectionContent(bookId, items, totalPages, options = {}) {
+  const { includeHeaders = true, format = 'txt' } = options;
+  const sortedItems = [...(items || [])].sort(
+    (a, b) => a.startPage - b.startPage || a.level - b.level
+  );
+
+  const seenPages = new Set();
+  const parts = [];
+  let totalPageCount = 0;
+  let completedCount = 0;
+
+  for (const item of sortedItems) {
+    const pages = getPagesRange(bookId, item.startPage, item.endPage, totalPages);
+    const uniquePages = pages.filter((p) => {
+      if (seenPages.has(p.page)) return false;
+      seenPages.add(p.page);
+      return true;
+    });
+    if (uniquePages.length === 0) continue;
+
+    totalPageCount += uniquePages.length;
+
+    if (includeHeaders) {
+      if (format === 'md') {
+        parts.push(`${item.level === 1 ? '#' : '##'} ${item.title}\n`);
+      } else {
+        const label = item.level === 1 ? 'باب / فصل' : 'فرع / مطلب';
+        parts.push(
+          `==============================\n${item.title}\n(${label} • صفحة ${item.startPage}–${item.endPage})\n==============================`
+        );
+      }
+    }
+
+    for (const p of uniquePages) {
+      if (p.text && p.text.trim()) {
+        completedCount++;
+        if (includeHeaders) {
+          if (format === 'md') {
+            parts.push(`### صفحة ${p.page}\n\n${p.text}`);
+          } else {
+            parts.push(`---------- صفحة ${p.page} ----------\n\n${p.text}`);
+          }
+        } else {
+          parts.push(p.text);
+        }
+      }
+    }
+  }
+
+  const text = parts.join('\n\n');
+  const words = text.trim() ? text.trim().split(/\s+/).length : 0;
+
+  return {
+    items: sortedItems,
+    text,
+    stats: {
+      selectedCount: sortedItems.length,
+      totalPages: totalPageCount,
+      completedPages: completedCount,
+      words,
+      chars: text.length,
+    },
+  };
+}
+
 export function buildSafeFilename(bookTitle, sectionTitle, ext = 'txt') {
   const clean = (s) =>
     String(s || '')

@@ -16,6 +16,7 @@ const state = {
   currentSectionId: null,
   currentSectionText: '',
   expandedBabIds: new Set(),
+  selectedTocIds: new Set(),
   tocSearch: '',
   tocDraft: [],
   fontSize: Number(localStorage.getItem('maktabah_font_size')) || 24,
@@ -337,9 +338,6 @@ async function openBook(bookId, pageNum = 1) {
     $('totalPagesLabel').textContent = `/ ${data.book.totalPages}`;
     $('jumpPageInput').max = data.book.totalPages;
 
-    const batchSize = data.book.options?.batchSize || 10;
-    $('modeBatchBtn').textContent = `Batch (${batchSize} Hal)`;
-
     updateProgressUI();
     renderSidebarBatches();
     await Promise.all([loadReaderContent(), loadToc(true)]);
@@ -480,7 +478,6 @@ function getCurrentSectionItem() {
 function setReadMode(mode) {
   state.readMode = mode;
   $('modeSingleBtn').classList.toggle('active', mode === 'single');
-  $('modeBatchBtn').classList.toggle('active', mode === 'batch');
   $('modeSectionBtn').classList.toggle('active', mode === 'section');
 
   if (mode === 'section') {
@@ -615,6 +612,7 @@ function renderTocSidebar() {
       html += `<div class="toc-group">
         <div class="toc-item toc-bab ${isActive ? 'active' : ''}" data-toc-id="${escapeHtml(bab.id)}">
           <div class="toc-item-main">
+            <input type="checkbox" class="toc-select-cb" data-toc-select="${escapeHtml(bab.id)}" ${state.selectedTocIds.has(bab.id) ? 'checked' : ''} title="Pilih bab ini" />
             ${
               hasSubs
                 ? `<button class="toc-toggle" data-toggle-bab="${escapeHtml(bab.id)}" title="${isExpanded ? 'Tutup' : 'Buka'} sub bab">${isExpanded ? '▾' : '▸'}</button>`
@@ -640,6 +638,7 @@ function renderTocSidebar() {
           const subRange = sub.startPage === sub.endPage ? `h.${sub.startPage}` : `h.${sub.startPage}–${sub.endPage}`;
           html += `<div class="toc-item toc-sub ${subActive ? 'active' : ''}" data-toc-id="${escapeHtml(sub.id)}">
             <div class="toc-item-main">
+              <input type="checkbox" class="toc-select-cb" data-toc-select="${escapeHtml(sub.id)}" ${state.selectedTocIds.has(sub.id) ? 'checked' : ''} title="Pilih sub bab ini" />
               <button class="toc-title-btn" data-open-toc="${escapeHtml(sub.id)}" dir="rtl" lang="ar" title="${escapeHtml(sub.title)}">
                 ${escapeHtml(sub.title)}
               </button>
@@ -662,6 +661,7 @@ function renderTocSidebar() {
         const subRange = sub.startPage === sub.endPage ? `h.${sub.startPage}` : `h.${sub.startPage}–${sub.endPage}`;
         html += `<div class="toc-item toc-sub ${subActive ? 'active' : ''}" data-toc-id="${escapeHtml(sub.id)}">
           <div class="toc-item-main">
+            <input type="checkbox" class="toc-select-cb" data-toc-select="${escapeHtml(sub.id)}" ${state.selectedTocIds.has(sub.id) ? 'checked' : ''} title="Pilih sub bab ini" />
             <button class="toc-title-btn" data-open-toc="${escapeHtml(sub.id)}" dir="rtl" lang="ar" title="${escapeHtml(sub.title)}">
               ${escapeHtml(sub.title)}
             </button>
@@ -704,6 +704,80 @@ function renderTocSidebar() {
       downloadSectionTxt(btn.dataset.dlToc);
     });
   });
+  list.querySelectorAll('[data-toc-select]').forEach((cb) => {
+    cb.addEventListener('change', (e) => {
+      e.stopPropagation();
+      const id = cb.dataset.tocSelect;
+      if (cb.checked) state.selectedTocIds.add(id);
+      else state.selectedTocIds.delete(id);
+      updateTocMultiBar();
+    });
+  });
+  updateTocMultiBar();
+}
+
+function updateTocMultiBar() {
+  const bar = $('tocMultiBar');
+  if (!bar) return;
+  const count = state.selectedTocIds.size;
+  bar.classList.toggle('hidden', count === 0);
+  $('tocMultiCount').textContent = `${count} dipilih`;
+}
+
+async function copySelectedSections() {
+  if (!state.currentBook || state.selectedTocIds.size === 0) return;
+  try {
+    const res = await fetch(`/api/books/${state.currentBook.id}/toc/multi-content`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        itemIds: [...state.selectedTocIds],
+        format: 'txt',
+        headers: true,
+      }),
+    });
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Gagal menyalin pilihan');
+    await navigator.clipboard.writeText(data.text);
+    toast(`${data.stats.selectedCount} bagian (${data.stats.words} kata) disalin!`, 'success');
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+}
+
+async function downloadSelectedSectionsTxt() {
+  if (!state.currentBook || state.selectedTocIds.size === 0) return;
+  try {
+    const res = await fetch(`/api/books/${state.currentBook.id}/toc/multi-export`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        itemIds: [...state.selectedTocIds],
+        format: 'txt',
+        headers: true,
+      }),
+    });
+    if (!res.ok) {
+      const data = await res.json().catch(() => ({}));
+      throw new Error(data.error || 'Gagal mengunduh TXT');
+    }
+    const blob = await res.blob();
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `${state.currentBook.title || 'kitab'}_${state.selectedTocIds.size}_bagian.txt`;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    URL.revokeObjectURL(url);
+  } catch (err) {
+    toast(err.message, 'error');
+  }
+}
+
+function clearSelectedSections() {
+  state.selectedTocIds.clear();
+  renderTocSidebar();
 }
 
 function openSection(itemId) {
@@ -714,7 +788,6 @@ function openSection(itemId) {
   if (item.parentId) state.expandedBabIds.add(item.parentId);
   state.readMode = 'section';
   $('modeSingleBtn').classList.remove('active');
-  $('modeBatchBtn').classList.remove('active');
   $('modeSectionBtn').classList.add('active');
   renderSidebarBatches();
   renderTocSidebar();
@@ -1419,6 +1492,9 @@ function wireEvents() {
   });
   $('btnDetectToc').addEventListener('click', () => detectToc($('tocDetectMode').value));
   $('btnEditToc').addEventListener('click', openTocEditor);
+  $('btnMultiCopy').addEventListener('click', copySelectedSections);
+  $('btnMultiTxt').addEventListener('click', downloadSelectedSectionsTxt);
+  $('btnMultiClear').addEventListener('click', clearSelectedSections);
   $('btnAddTocRow').addEventListener('click', () => {
     const lastPage = state.tocDraft.length ? state.tocDraft[state.tocDraft.length - 1].startPage : 1;
     state.tocDraft.push({ id: '', title: '', level: 2, startPage: lastPage });
@@ -1433,7 +1509,6 @@ function wireEvents() {
   });
 
   $('modeSingleBtn').addEventListener('click', () => setReadMode('single'));
-  $('modeBatchBtn').addEventListener('click', () => setReadMode('batch'));
   $('modeSectionBtn').addEventListener('click', () => setReadMode('section'));
 
   $('btnTogglePreview').addEventListener('click', () => {
@@ -1505,7 +1580,6 @@ function wireEvents() {
     if (state.readMode === 'section') {
       state.readMode = 'single';
       $('modeSingleBtn').classList.add('active');
-      $('modeBatchBtn').classList.remove('active');
       $('modeSectionBtn').classList.remove('active');
     }
     goToPage(Number(e.target.value) || 1);
@@ -1534,12 +1608,6 @@ function wireEvents() {
   $('presetCurrentPage').addEventListener('click', () => {
     $('copyStartInput').value = state.currentPage;
     $('copyEndInput').value = state.currentPage;
-    refreshCopyRangePreview();
-  });
-  $('presetCurrentBatch').addEventListener('click', () => {
-    const { start, end } = getCurrentBatchRange();
-    $('copyStartInput').value = start;
-    $('copyEndInput').value = end;
     refreshCopyRangePreview();
   });
   $('presetAllPages').addEventListener('click', () => {

@@ -168,7 +168,6 @@
 
         <div class="segmented" role="group" aria-label="Mode Baca">
           <button id="modeSingleBtn" class="seg-btn active">Per Halaman</button>
-          <button id="modeBatchBtn" class="seg-btn">Batch (10 Hal)</button>
           <button id="modeSectionBtn" class="seg-btn">Bab</button>
         </div>
 
@@ -250,6 +249,14 @@
               <button id="btnEditToc" class="btn btn-ghost btn-xs" title="Edit / tambah bab manual">Edit</button>
             </div>
             <div id="tocSourceInfo" class="toc-source-info muted-sm">Belum ada daftar isi.</div>
+          </div>
+          <div id="tocMultiBar" class="toc-multi-bar hidden">
+            <span id="tocMultiCount" class="toc-multi-count">0 dipilih</span>
+            <div class="toc-multi-actions">
+              <button id="btnMultiCopy" class="btn btn-primary btn-xs" title="Salin semua bab/sub bab terpilih">Salin</button>
+              <button id="btnMultiTxt" class="btn btn-secondary btn-xs" title="Unduh TXT gabungan">TXT</button>
+              <button id="btnMultiClear" class="btn btn-ghost btn-xs" title="Batalkan pilihan">✕</button>
+            </div>
           </div>
           <div id="sidebarTocList" class="sidebar-toc-list"></div>
         </div>
@@ -339,7 +346,6 @@
       <div class="modal-body">
         <div class="preset-row">
           <button id="presetCurrentPage" class="btn btn-ghost btn-sm">Halaman Ini</button>
-          <button id="presetCurrentBatch" class="btn btn-ghost btn-sm">Batch Ini (10 Hal)</button>
           <button id="presetAllPages" class="btn btn-ghost btn-sm">Semua Halaman</button>
         </div>
         <div class="range-inputs">

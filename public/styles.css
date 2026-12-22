@@ -1481,3 +1481,34 @@ input:focus, select:focus, textarea:focus {
     grid-template-columns: 82px 1fr 64px 28px;
   }
 }
+
+/* Multi-select TOC bar & checkboxes */
+.toc-multi-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 6px 10px;
+  margin: 0 8px 6px;
+  background: rgba(14, 116, 144, 0.12);
+  border: 1px solid rgba(14, 116, 144, 0.35);
+  border-radius: 8px;
+  font-size: 0.8rem;
+}
+.toc-multi-count {
+  font-weight: 600;
+  color: var(--accent, #0e7490);
+}
+.toc-multi-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.toc-select-cb {
+  flex: 0 0 auto;
+  width: 15px;
+  height: 15px;
+  accent-color: var(--accent, #0e7490);
+  cursor: pointer;
+  margin: 0 2px;
+}

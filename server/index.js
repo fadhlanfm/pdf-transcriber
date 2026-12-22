@@ -37,6 +37,7 @@ import {
   saveBookToc,
   detectBookToc,
   extractSectionContent,
+  extractMultiSectionContent,
   buildSafeFilename,
 } from './toc.js';
 import { terminateTesseractPool } from './engines/tesseract.js';
@@ -376,6 +377,59 @@ app.get('/api/books/:id/toc/:itemId/export', (req, res) => {
     });
     const filename = buildSafeFilename(meta.title, item.title, format);
 
+    res.setHeader(
+      'Content-Type',
+      format === 'md' ? 'text/markdown; charset=utf-8' : 'text/plain; charset=utf-8'
+    );
+    res.setHeader(
+      'Content-Disposition',
+      `attachment; filename*=UTF-8''${encodeURIComponent(filename)}`
+    );
+    res.send(result.text);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+app.post('/api/books/:id/toc/multi-content', (req, res) => {
+  try {
+    const meta = getBookMeta(req.params.id);
+    if (!meta) return res.status(404).json({ error: 'Buku tidak ditemukan.' });
+    const toc = getBookToc(meta.id);
+    const itemIds = Array.isArray(req.body?.itemIds) ? req.body.itemIds : [];
+    const selected = (toc?.items || []).filter((x) => itemIds.includes(x.id));
+    if (selected.length === 0) {
+      return res.status(400).json({ error: 'Pilih minimal satu bab atau sub bab.' });
+    }
+    const includeHeaders = req.body?.headers !== false;
+    const format = (req.body?.format || 'txt').toLowerCase() === 'md' ? 'md' : 'txt';
+    const result = extractMultiSectionContent(meta.id, selected, meta.totalPages, {
+      includeHeaders,
+      format,
+    });
+    res.json(result);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  }
+});
+
+app.post('/api/books/:id/toc/multi-export', (req, res) => {
+  try {
+    const meta = getBookMeta(req.params.id);
+    if (!meta) return res.status(404).json({ error: 'Buku tidak ditemukan.' });
+    const toc = getBookToc(meta.id);
+    const itemIds = Array.isArray(req.body?.itemIds) ? req.body.itemIds : [];
+    const selected = (toc?.items || []).filter((x) => itemIds.includes(x.id));
+    if (selected.length === 0) {
+      return res.status(400).json({ error: 'Pilih minimal satu bab atau sub bab.' });
+    }
+    const includeHeaders = req.body?.headers !== false;
+    const format = (req.body?.format || 'txt').toLowerCase() === 'md' ? 'md' : 'txt';
+    const result = extractMultiSectionContent(meta.id, selected, meta.totalPages, {
+      includeHeaders,
+      format,
+    });
+    const filename = buildSafeFilename(meta.title, `${selected.length}_bagian`, format);
     res.setHeader(
       'Content-Type',
       format === 'md' ? 'text/markdown; charset=utf-8' : 'text/plain; charset=utf-8'
