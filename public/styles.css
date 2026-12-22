@@ -1510,5 +1510,7 @@ input:focus, select:focus, textarea:focus {
   height: 15px;
   accent-color: var(--accent, #0e7490);
   cursor: pointer;
-  margin: 0 2px;
+  margin: 4px 2px 0;
+  position: relative;
+  z-index: 2;
 }

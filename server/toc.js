@@ -726,3 +726,37 @@ export function buildSafeFilename(bookTitle, sectionTitle, ext = 'txt') {
   const sec = clean(sectionTitle).slice(0, 48) || 'bab';
   return `${b}_${sec}.${ext}`;
 }
+
+// Compute next multi-select state with parent-child bab/sub-bab cascade
+export function applyTocSelectionCascade(items, selectedIds, targetId, checked) {
+  const next = new Set(selectedIds);
+  const byId = new Map((items || []).map((x) => [x.id, x]));
+  const target = byId.get(targetId);
+  if (!target) return next;
+
+  if (target.level === 1) {
+    if (checked) next.add(target.id);
+    else next.delete(target.id);
+    for (const item of items) {
+      if (item.parentId === target.id) {
+        if (checked) next.add(item.id);
+        else next.delete(item.id);
+      }
+    }
+  } else {
+    if (checked) next.add(target.id);
+    else next.delete(target.id);
+
+    if (target.parentId) {
+      if (!checked) {
+        next.delete(target.parentId);
+      } else {
+        const siblings = items.filter((x) => x.parentId === target.parentId);
+        if (siblings.length > 0 && siblings.every((s) => next.has(s.id))) {
+          next.add(target.parentId);
+        }
+      }
+    }
+  }
+  return next;
+}

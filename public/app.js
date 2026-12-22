@@ -708,11 +708,49 @@ function renderTocSidebar() {
     cb.addEventListener('change', (e) => {
       e.stopPropagation();
       const id = cb.dataset.tocSelect;
-      if (cb.checked) state.selectedTocIds.add(id);
-      else state.selectedTocIds.delete(id);
-      updateTocMultiBar();
+      applyClientTocSelection(id, cb.checked);
     });
   });
+  updateTocMultiBar();
+}
+
+function applyClientTocSelection(targetId, checked) {
+  const items = state.toc?.items || [];
+  const target = items.find((x) => x.id === targetId);
+  if (!target) return;
+
+  if (target.level === 1) {
+    if (checked) state.selectedTocIds.add(target.id);
+    else state.selectedTocIds.delete(target.id);
+    for (const item of items) {
+      if (item.parentId === target.id) {
+        if (checked) state.selectedTocIds.add(item.id);
+        else state.selectedTocIds.delete(item.id);
+      }
+    }
+  } else {
+    if (checked) state.selectedTocIds.add(target.id);
+    else state.selectedTocIds.delete(target.id);
+
+    if (target.parentId) {
+      if (!checked) {
+        state.selectedTocIds.delete(target.parentId);
+      } else {
+        const siblings = items.filter((x) => x.parentId === target.parentId);
+        if (siblings.length > 0 && siblings.every((s) => state.selectedTocIds.has(s.id))) {
+          state.selectedTocIds.add(target.parentId);
+        }
+      }
+    }
+  }
+
+  // Sync visible checkboxes in place without resetting sidebar scroll position
+  const list = $('sidebarTocList');
+  if (list) {
+    list.querySelectorAll('[data-toc-select]').forEach((el) => {
+      el.checked = state.selectedTocIds.has(el.dataset.tocSelect);
+    });
+  }
   updateTocMultiBar();
 }
 

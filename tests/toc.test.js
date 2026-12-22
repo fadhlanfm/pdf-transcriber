@@ -9,6 +9,7 @@ import {
   getBookToc,
   extractSectionContent,
   extractMultiSectionContent,
+  applyTocSelectionCascade,
 } from '../server/toc.js';
 import { getBookMeta } from '../server/store.js';
 
@@ -149,4 +150,34 @@ test('extractMultiSectionContent combines multiple bab/sub-bab and deduplicates 
   });
   assert.ok(!multiPlain.text.includes('=============================='));
   assert.ok(multiPlain.stats.words > 500);
+});
+
+test('applyTocSelectionCascade checks/unchecks child sub-babs and auto-unchecks parent bab', () => {
+  const items = [
+    { id: 'bab_1', level: 1, parentId: null },
+    { id: 'bab_1_sub_1', level: 2, parentId: 'bab_1' },
+    { id: 'bab_1_sub_2', level: 2, parentId: 'bab_1' },
+    { id: 'bab_2', level: 1, parentId: null },
+    { id: 'bab_2_sub_1', level: 2, parentId: 'bab_2' },
+  ];
+
+  // 1. Checking bab_1 checks bab_1 + all its sub-babs
+  let sel = applyTocSelectionCascade(items, new Set(), 'bab_1', true);
+  assert.deepEqual([...sel].sort(), ['bab_1', 'bab_1_sub_1', 'bab_1_sub_2']);
+
+  // 2. Unchecking one sub-bab unchecks parent bab_1 automatically, keeps sibling checked
+  sel = applyTocSelectionCascade(items, sel, 'bab_1_sub_1', false);
+  assert.deepEqual([...sel].sort(), ['bab_1_sub_2']);
+
+  // 3. Re-checking the missing sub-bab re-checks parent bab_1 automatically
+  sel = applyTocSelectionCascade(items, sel, 'bab_1_sub_1', true);
+  assert.deepEqual([...sel].sort(), ['bab_1', 'bab_1_sub_1', 'bab_1_sub_2']);
+
+  // 4. Unchecking bab_1 unchecks bab_1 + all its sub-babs
+  sel = applyTocSelectionCascade(items, sel, 'bab_1', false);
+  assert.deepEqual([...sel], []);
+
+  // 5. Checking a single sub-bab of a multi-child bab selects only that sub-bab
+  sel = applyTocSelectionCascade(items, new Set(), 'bab_1_sub_2', true);
+  assert.deepEqual([...sel], ['bab_1_sub_2']);
 });
