@@ -51,21 +51,29 @@ export function ensureDirs() {
 
 export function loadSettings() {
   ensureDirs();
-  if (!fs.existsSync(SETTINGS_FILE)) {
-    return structuredClone(DEFAULT_SETTINGS);
+  let raw = {};
+  if (fs.existsSync(SETTINGS_FILE)) {
+    try {
+      raw = JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8'));
+    } catch {
+      raw = {};
+    }
   }
-  try {
-    const raw = JSON.parse(fs.readFileSync(SETTINGS_FILE, 'utf8'));
-    return {
-      defaultEngine: raw.defaultEngine || DEFAULT_SETTINGS.defaultEngine,
-      gemini: { ...DEFAULT_SETTINGS.gemini, ...(raw.gemini || {}) },
-      openai: { ...DEFAULT_SETTINGS.openai, ...(raw.openai || {}) },
-      tesseract: { ...DEFAULT_SETTINGS.tesseract, ...(raw.tesseract || {}) },
-      prompt: raw.prompt || DEFAULT_SETTINGS.prompt,
-    };
-  } catch {
-    return structuredClone(DEFAULT_SETTINGS);
-  }
+  return {
+    defaultEngine: raw.defaultEngine || process.env.DEFAULT_ENGINE || DEFAULT_SETTINGS.defaultEngine,
+    gemini: {
+      ...DEFAULT_SETTINGS.gemini,
+      ...(raw.gemini || {}),
+      apiKey: raw.gemini?.apiKey || process.env.GEMINI_API_KEY || '',
+    },
+    openai: {
+      ...DEFAULT_SETTINGS.openai,
+      ...(raw.openai || {}),
+      apiKey: raw.openai?.apiKey || process.env.OPENAI_API_KEY || '',
+    },
+    tesseract: { ...DEFAULT_SETTINGS.tesseract, ...(raw.tesseract || {}) },
+    prompt: raw.prompt || DEFAULT_SETTINGS.prompt,
+  };
 }
 
 export function saveSettings(partial) {
