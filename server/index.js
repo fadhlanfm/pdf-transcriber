@@ -434,7 +434,8 @@ app.get('/{*splat}', (_req, res) => {
   res.sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 
-const server = app.listen(PORT, '127.0.0.1', () => {
+const HOST = process.env.HOST || '0.0.0.0';
+const server = app.listen(PORT, HOST, () => {
   console.log(`\n📖 Arab PDF Transcriber berjalan di: http://localhost:${PORT}`);
   console.log(`   Tekan Ctrl+C untuk menghentikan server.\n`);
 });
