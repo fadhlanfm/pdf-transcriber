@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="id" data-theme="sepia">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Maktabah — Pentranskrip PDF Bahasa Arab</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Inter:wght@400;500;600;700&family=Noto+Naskh+Arabic:wght@400;500;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css" />
+</head>
+
+<body>
+  <!-- Top Header -->
+  <header class="topbar">
+    <div class="topbar-left">
+      <button id="btnBackLibrary" class="icon-btn hidden" title="Kembali ke Pustaka">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <path d="M19 12H5M12 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <div class="brand" id="brandHome" title="Pustaka">
+        <span class="brand-mark">م</span>
+        <div class="brand-text">
+          <span class="brand-title">Maktabah</span>
+          <span class="brand-sub">Arabic PDF Transcriber</span>
+        </div>
+      </div>
+      <div id="headerBookInfo" class="header-book-info hidden">
+        <span class="divider">/</span>
+        <span id="headerBookTitle" class="header-book-title"></span>
+        <span id="headerProgressBadge" class="status-badge"></span>
+      </div>
+    </div>
+
+    <div class="topbar-right">
+      <div class="theme-switch" role="group" aria-label="Tema Baca">
+        <button class="theme-btn" data-theme-value="light" title="Terang">☀️</button>
+        <button class="theme-btn active" data-theme-value="sepia" title="Kertas Buku">📜</button>
+        <button class="theme-btn" data-theme-value="dark" title="Gelap">🌙</button>
+      </div>
+      <button id="btnOpenSettings" class="btn btn-ghost">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="12" cy="12" r="3" />
+          <path
+            d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+        </svg>
+        <span>Pengaturan</span>
+      </button>
+    </div>
+  </header>
+
+  <!-- View: Library / Upload -->
+  <main id="libraryView" class="library-view">
+    <section class="hero">
+      <h1>Transkripsi PDF Arab yang Akurat &amp; Nyaman Dibaca</h1>
+      <p>Proses ratusan halaman secara paralel dalam batch 10 halaman. Pilih engine Vision API (Gemini / OpenAI) atau
+        Tesseract offline, lalu baca dan salin teks per halaman maupun per rentang halaman.</p>
+    </section>
+
+    <section class="upload-card">
+      <div id="dropzone" class="dropzone" tabindex="0">
+        <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" hidden />
+        <div class="dropzone-icon">📄</div>
+        <div class="dropzone-title" id="dropzoneLabel">Tarik &amp; lepas file PDF bahasa Arab di sini, atau klik untuk
+          memilih</div>
+        <div class="dropzone-sub" id="dropzoneSub">Mendukung PDF ratusan halaman (maks. 500 MB)</div>
+      </div>
+
+      <div class="upload-options">
+        <div class="field-group field-wide">
+          <label for="bookTitleInput">Judul Buku (opsional)</label>
+          <input type="text" id="bookTitleInput" placeholder="Otomatis dari nama file PDF" />
+        </div>
+
+        <div class="field-group">
+          <label for="engineSelect">Engine Transkripsi</label>
+          <select id="engineSelect">
+            <option value="gemini">Gemini Vision API (Paling Akurat)</option>
+            <option value="openai">OpenAI Vision API</option>
+            <option value="tesseract">Tesseract OCR (Offline / Gratis)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="workerCountSelect">Mesin Paralel (Multi-Agent)</label>
+          <select id="workerCountSelect">
+            <option value="0" selected>Otomatis (Optimal &amp; Akurat)</option>
+            <option value="2">2 Mesin</option>
+            <option value="4">4 Mesin</option>
+            <option value="6">6 Mesin</option>
+            <option value="8">8 Mesin</option>
+            <option value="10">10 Mesin (200 hal → 20/mesin)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="renderScaleSelect">Resolusi Render (Akurasi)</label>
+          <select id="renderScaleSelect">
+            <option value="1.5">Standar (1.5× — Cepat)</option>
+            <option value="2.0" selected>Tinggi (2.0× — Rekomendasi)</option>
+            <option value="2.5">Ekstra Tinggi (2.5× — Paling Tajam)</option>
+          </select>
+        </div>
+
+        <div class="field-group">
+          <label for="startPageInput">Mulai Halaman</label>
+          <input type="number" id="startPageInput" min="1" value="1" />
+        </div>
+
+        <div class="field-group">
+          <label for="endPageInput">Sampai Halaman (kosong = semua)</label>
+          <input type="number" id="endPageInput" min="1" placeholder="Semua" />
+        </div>
+
+        <div class="field-group field-check">
+          <label class="checkbox-label">
+            <input type="checkbox" id="keepHarakatInput" />
+            <span>Prioritaskan harakat / tashkeel bila ada di sumber</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="upload-actions">
+        <div id="engineWarning" class="engine-warning hidden"></div>
+        <div class="upload-btns">
+          <button id="btnUploadOnly" class="btn btn-secondary" disabled>Simpan Tanpa Mulai</button>
+          <button id="btnUploadAndStart" class="btn btn-primary" disabled>Upload &amp; Mulai Transkripsi</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="library-section">
+      <div class="section-header">
+        <h2>Pustaka Buku Anda</h2>
+        <span id="libraryCount" class="muted">0 buku</span>
+      </div>
+      <div id="booksGrid" class="books-grid"></div>
+      <div id="emptyLibrary" class="empty-state hidden">
+        <p>Belum ada buku yang diunggah. Upload PDF bahasa Arab di atas untuk memulai.</p>
+      </div>
+    </section>
+  </main>
+
+  <!-- View: Book Reader -->
+  <section id="readerView" class="reader-view hidden">
+    <!-- Reader Toolbar -->
+    <div class="reader-toolbar">
+      <div class="toolbar-group">
+        <button id="btnToggleToc" class="btn btn-ghost btn-sm" title="Daftar Isi (Bab &amp; Sub Bab)">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M4 6h16M4 12h10M4 18h14" />
+          </svg>
+          <span>Daftar Isi</span>
+        </button>
+
+        <button id="btnToggleSidebar" class="btn btn-ghost btn-sm" title="Daftar Halaman &amp; Batch">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <line x1="3" y1="6" x2="21" y2="6" />
+            <line x1="3" y1="12" x2="21" y2="12" />
+            <line x1="3" y1="18" x2="21" y2="18" />
+          </svg>
+          <span>Halaman</span>
+        </button>
+
+        <div class="segmented" role="group" aria-label="Mode Baca">
+          <button id="modeSingleBtn" class="seg-btn active">Per Halaman</button>
+          <button id="modeBatchBtn" class="seg-btn">Batch (10 Hal)</button>
+          <button id="modeSectionBtn" class="seg-btn">Bab</button>
+        </div>
+
+        <button id="btnTogglePreview" class="btn btn-ghost btn-sm" title="Tampilkan / sembunyikan gambar PDF asli">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="3" y="3" width="18" height="18" rx="2" />
+            <circle cx="8.5" cy="8.5" r="1.5" />
+            <path d="M21 15l-5-5L5 21" />
+          </svg>
+          <span>Preview PDF</span>
+        </button>
+      </div>
+
+      <div class="toolbar-group">
+        <div class="font-controls">
+          <button id="btnFontDec" class="icon-btn-sm" title="Perkecil huruf">A-</button>
+          <span id="fontSizeLabel" class="font-label">24</span>
+          <button id="btnFontInc" class="icon-btn-sm" title="Perbesar huruf">A+</button>
+        </div>
+
+        <button id="btnCopyCurrent" class="btn btn-secondary btn-sm" title="Salin halaman yang sedang dibuka">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="9" y="9" width="13" height="13" rx="2" />
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+          </svg>
+          <span>Salin Hal</span>
+        </button>
+
+        <button id="btnOpenCopyRange" class="btn btn-primary btn-sm">
+          <span>Salin Rentang...</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Job Progress Strip -->
+    <div id="jobProgressStrip" class="progress-strip hidden">
+      <div class="progress-strip-info">
+        <div class="progress-bar-wrap">
+          <div id="jobProgressBar" class="progress-bar-fill" style="width: 0%"></div>
+        </div>
+        <span id="jobProgressText" class="progress-text"></span>
+      </div>
+      <div class="progress-strip-actions">
+        <button id="btnToggleWorkers" class="btn btn-ghost btn-sm hidden">Lihat Mesin</button>
+        <button id="btnStartResume" class="btn btn-primary btn-sm">Mulai / Lanjutkan</button>
+        <button id="btnRetryFailed" class="btn btn-secondary btn-sm hidden">Ulangi Gagal</button>
+        <button id="btnPauseJob" class="btn btn-danger btn-sm hidden">Jeda</button>
+        <button id="btnConfigureJob" class="btn btn-ghost btn-sm" title="Ubah engine/mesin">Opsi</button>
+      </div>
+    </div>
+
+    <!-- Live Multi-Machine Grid -->
+    <div id="workersPanel" class="workers-panel hidden"></div>
+
+    <!-- Workspace: Sidebar + Reading Canvas + Optional PDF Preview -->
+    <div class="reader-workspace" id="readerWorkspace">
+      <!-- Page & TOC Navigator Sidebar -->
+      <aside id="pagesSidebar" class="pages-sidebar hidden">
+        <div class="sidebar-header">
+          <div class="sidebar-tabs" role="tablist">
+            <button id="tabTocBtn" class="sidebar-tab active" role="tab">Daftar Isi</button>
+            <button id="tabPagesBtn" class="sidebar-tab" role="tab">Halaman</button>
+          </div>
+          <button id="btnCloseSidebar" class="icon-btn-sm">✕</button>
+        </div>
+
+        <!-- Tab: Table of Contents (Bab & Sub Bab) -->
+        <div id="tocPanel" class="sidebar-panel">
+          <div class="toc-controls">
+            <input type="text" id="tocSearchInput" class="toc-search" placeholder="Cari bab atau sub bab..." />
+            <div class="toc-control-row">
+              <select id="tocDetectMode" class="toc-mode-select" title="Sumber deteksi bab">
+                <option value="auto">Otomatis</option>
+                <option value="fihris">Halaman Fihris</option>
+                <option value="headings">Judul Teks</option>
+                <option value="pdf_outline">Bookmark PDF</option>
+              </select>
+              <button id="btnDetectToc" class="btn btn-secondary btn-xs">Deteksi</button>
+              <button id="btnEditToc" class="btn btn-ghost btn-xs" title="Edit / tambah bab manual">Edit</button>
+            </div>
+            <div id="tocSourceInfo" class="toc-source-info muted-sm">Belum ada daftar isi.</div>
+          </div>
+          <div id="sidebarTocList" class="sidebar-toc-list"></div>
+        </div>
+
+        <!-- Tab: Page Tiles -->
+        <div id="pagesPanel" class="sidebar-panel hidden">
+          <div class="sidebar-legend">
+            <span><i class="dot dot-done"></i> Selesai</span>
+            <span><i class="dot dot-processing"></i> Proses</span>
+            <span><i class="dot dot-error"></i> Gagal</span>
+            <span><i class="dot dot-pending"></i> Menunggu</span>
+          </div>
+          <div id="sidebarBatchList" class="sidebar-batch-list"></div>
+        </div>
+      </aside>
+
+      <!-- Main Reading Canvas -->
+      <div class="reading-pane" id="readingPane">
+        <div id="sectionActionBar" class="section-action-bar hidden">
+          <div class="section-action-info">
+            <div id="sectionBreadcrumb" class="section-breadcrumb"></div>
+            <div id="sectionTitleDisplay" class="section-title-display" dir="rtl" lang="ar"></div>
+            <div id="sectionRangeMeta" class="muted-sm"></div>
+          </div>
+          <div class="section-action-btns">
+            <button id="btnCopySection" class="btn btn-secondary btn-sm">Salin Teks</button>
+            <button id="btnDownloadSectionTxt" class="btn btn-primary btn-sm">Unduh .TXT</button>
+          </div>
+        </div>
+
+        <div id="pageMetaBar" class="page-meta-bar">
+          <div class="page-meta-left">
+            <span id="currentPageHeading" class="page-heading">Halaman 1</span>
+            <span id="currentPageStatusPill" class="mini-pill"></span>
+            <span id="currentPageEngineInfo" class="muted-sm"></span>
+          </div>
+          <div class="page-meta-right">
+            <button id="btnEditPage" class="btn btn-ghost btn-sm">Edit Teks</button>
+            <button id="btnRetranscribePage" class="btn btn-ghost btn-sm">Transkrip Ulang</button>
+          </div>
+        </div>
+
+        <article id="readerContent" class="reader-content" dir="rtl" lang="ar"></article>
+
+        <!-- Inline Editor -->
+        <div id="pageEditorWrap" class="page-editor-wrap hidden">
+          <textarea id="pageEditorTextarea" dir="rtl" lang="ar"
+            placeholder="Tulis atau perbaiki teks bahasa Arab di sini..."></textarea>
+          <div class="editor-actions">
+            <button id="btnCancelEdit" class="btn btn-ghost btn-sm">Batal</button>
+            <button id="btnSaveEdit" class="btn btn-primary btn-sm">Simpan Perubahan</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Optional Side-by-Side PDF Preview -->
+      <aside id="pdfPreviewPane" class="pdf-preview-pane hidden">
+        <div class="preview-header">
+          <span id="previewPageLabel">PDF Asli — Halaman 1</span>
+          <button id="btnClosePreview" class="icon-btn-sm">✕</button>
+        </div>
+        <div class="preview-image-wrap">
+          <img id="previewImage" alt="Preview halaman PDF asli" />
+        </div>
+      </aside>
+    </div>
+
+    <!-- Bottom Navigation Bar -->
+    <footer class="reader-footer">
+      <button id="btnPrevPage" class="btn btn-secondary btn-sm">← Sebelumnya</button>
+      <div class="page-jump">
+        <span>Halaman</span>
+        <input type="number" id="jumpPageInput" min="1" value="1" />
+        <span id="totalPagesLabel">/ 1</span>
+      </div>
+      <button id="btnNextPage" class="btn btn-secondary btn-sm">Berikutnya →</button>
+    </footer>
+  </section>
+
+  <!-- Modal: Copy Range & Export -->
+  <div id="copyRangeModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Salin / Export Rentang Halaman</h3>
+        <button class="icon-btn-sm" data-close-modal="copyRangeModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="preset-row">
+          <button id="presetCurrentPage" class="btn btn-ghost btn-sm">Halaman Ini</button>
+          <button id="presetCurrentBatch" class="btn btn-ghost btn-sm">Batch Ini (10 Hal)</button>
+          <button id="presetAllPages" class="btn btn-ghost btn-sm">Semua Halaman</button>
+        </div>
+        <div class="range-inputs">
+          <div class="field-group">
+            <label for="copyStartInput">Dari Halaman</label>
+            <input type="number" id="copyStartInput" min="1" value="1" />
+          </div>
+          <div class="field-group">
+            <label for="copyEndInput">Sampai Halaman</label>
+            <input type="number" id="copyEndInput" min="1" value="10" />
+          </div>
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="copyIncludeHeaders" checked />
+          <span>Sertakan penanda nomor halaman (<code>صفحة X</code>)</span>
+        </label>
+        <div id="copyRangeSummary" class="copy-summary">Memuat ringkasan...</div>
+        <textarea id="copyPreviewText" class="copy-preview" dir="rtl" lang="ar" readonly
+          placeholder="Pratinjau teks yang akan disalin..."></textarea>
+      </div>
+      <div class="modal-footer">
+        <div class="modal-footer-left">
+          <button id="btnExportTxt" class="btn btn-ghost btn-sm">Download .TXT</button>
+          <button id="btnExportMd" class="btn btn-ghost btn-sm">Download .MD</button>
+        </div>
+        <button id="btnCopyRangeConfirm" class="btn btn-primary">Salin ke Clipboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Job Options (Engine / Batch / Range) -->
+  <div id="jobOptionsModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3>Opsi Transkripsi Buku Ini</h3>
+        <button class="icon-btn-sm" data-close-modal="jobOptionsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="jobEngineSelect">Engine</label>
+          <select id="jobEngineSelect">
+            <option value="gemini">Gemini Vision API</option>
+            <option value="openai">OpenAI Vision API</option>
+            <option value="tesseract">Tesseract OCR (Offline)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="jobWorkerCountSelect">Mesin Paralel (Multi-Agent)</label>
+          <select id="jobWorkerCountSelect">
+            <option value="0">Otomatis (Optimal &amp; Akurat)</option>
+            <option value="2">2 Mesin</option>
+            <option value="4">4 Mesin</option>
+            <option value="6">6 Mesin</option>
+            <option value="8">8 Mesin</option>
+            <option value="10">10 Mesin (200 hal → 20/mesin)</option>
+          </select>
+        </div>
+        <div class="range-inputs">
+          <div class="field-group">
+            <label for="jobStartPageInput">Mulai Hal</label>
+            <input type="number" id="jobStartPageInput" min="1" value="1" />
+          </div>
+          <div class="field-group">
+            <label for="jobEndPageInput">Sampai Hal</label>
+            <input type="number" id="jobEndPageInput" min="1" value="1" />
+          </div>
+        </div>
+        <div class="field-group">
+          <label for="jobModeSelect">Mode</label>
+          <select id="jobModeSelect">
+            <option value="resume">Lanjutkan (lewati yang sudah selesai)</option>
+            <option value="retry_failed">Ulangi hanya halaman yang gagal</option>
+            <option value="overwrite">Transkrip ulang seluruh rentang</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="jobScaleSelect">Resolusi Render</label>
+          <select id="jobScaleSelect">
+            <option value="1.5">1.5× (Standar)</option>
+            <option value="2.0">2.0× (Tinggi)</option>
+            <option value="2.5">2.5× (Ekstra Tinggi)</option>
+          </select>
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="jobKeepHarakatInput" />
+          <span>Prioritaskan harakat / tashkeel</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="jobOptionsModal">Batal</button>
+        <button id="btnRunJobWithOptions" class="btn btn-primary">Jalankan Transkripsi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Re-transcribe Single Page -->
+  <div id="retranscribeModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-sm">
+      <div class="modal-header">
+        <h3 id="retranscribeTitle">Transkrip Ulang Halaman</h3>
+        <button class="icon-btn-sm" data-close-modal="retranscribeModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="field-group">
+          <label for="reEngineSelect">Pilih Engine</label>
+          <select id="reEngineSelect">
+            <option value="gemini">Gemini Vision API</option>
+            <option value="openai">OpenAI Vision API</option>
+            <option value="tesseract">Tesseract OCR (Offline)</option>
+          </select>
+        </div>
+        <div class="field-group">
+          <label for="reScaleSelect">Resolusi Render</label>
+          <select id="reScaleSelect">
+            <option value="2.0">2.0× (Tinggi)</option>
+            <option value="2.5">2.5× (Ekstra Tinggi — Lebih Akurat)</option>
+            <option value="3.0">3.0× (Maksimal)</option>
+          </select>
+        </div>
+        <label class="checkbox-label">
+          <input type="checkbox" id="reKeepHarakatInput" />
+          <span>Prioritaskan harakat / tashkeel</span>
+        </label>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="retranscribeModal">Batal</button>
+        <button id="btnConfirmRetranscribe" class="btn btn-primary">Transkrip Ulang</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Settings -->
+  <div id="settingsModal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Pengaturan Engine &amp; API Key</h3>
+        <button class="icon-btn-sm" data-close-modal="settingsModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-sm">API Key disimpan secara lokal di <code>data/settings.json</code> pada komputer Anda dan
+          tidak pernah dikirim ke mana pun selain endpoint provider yang Anda pilih.</p>
+
+        <div class="settings-block">
+          <h4>Default Engine</h4>
+          <select id="setDefaultEngine">
+            <option value="gemini">Gemini Vision API</option>
+            <option value="openai">OpenAI Vision API</option>
+            <option value="tesseract">Tesseract OCR (Offline)</option>
+          </select>
+        </div>
+
+        <div class="settings-block">
+          <h4>Gemini Vision API</h4>
+          <div class="field-group">
+            <label for="setGeminiKey">API Key <span id="geminiKeyStatus" class="muted-sm"></span></label>
+            <input type="password" id="setGeminiKey" placeholder="AIza..." autocomplete="off" />
+          </div>
+          <div class="range-inputs">
+            <div class="field-group">
+              <label for="setGeminiModel">Model</label>
+              <input type="text" id="setGeminiModel" value="gemini-3.5-flash-lite" />
+            </div>
+            <div class="field-group">
+              <label for="setGeminiBaseUrl">Base URL</label>
+              <input type="text" id="setGeminiBaseUrl" />
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-block">
+          <h4>OpenAI / OpenAI-Compatible Vision API</h4>
+          <div class="field-group">
+            <label for="setOpenaiKey">API Key <span id="openaiKeyStatus" class="muted-sm"></span></label>
+            <input type="password" id="setOpenaiKey" placeholder="sk-..." autocomplete="off" />
+          </div>
+          <div class="range-inputs">
+            <div class="field-group">
+              <label for="setOpenaiModel">Model</label>
+              <input type="text" id="setOpenaiModel" value="gpt-4o-mini" />
+            </div>
+            <div class="field-group">
+              <label for="setOpenaiBaseUrl">Base URL</label>
+              <input type="text" id="setOpenaiBaseUrl" />
+            </div>
+          </div>
+        </div>
+
+        <div class="settings-block">
+          <h4>Tesseract Offline</h4>
+          <div class="field-group">
+            <label for="setTessLang">Bahasa Traineddata (mis. <code>ara</code> atau <code>ara+eng</code>)</label>
+            <input type="text" id="setTessLang" value="ara" />
+          </div>
+        </div>
+
+        <div class="settings-block">
+          <div class="prompt-header">
+            <h4>Prompt Transkripsi Arab (Vision API)</h4>
+            <button id="btnResetPrompt" class="btn btn-ghost btn-sm">Reset Default</button>
+          </div>
+          <textarea id="setPrompt" dir="rtl" lang="ar" rows="5"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="settingsModal">Batal</button>
+        <button id="btnSaveSettings" class="btn btn-primary">Simpan Pengaturan</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Edit TOC (Bab & Sub Bab) -->
+  <div id="tocEditorModal" class="modal-backdrop hidden">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3>Edit Daftar Isi (Bab &amp; Sub Bab)</h3>
+        <button class="icon-btn-sm" data-close-modal="tocEditorModal">✕</button>
+      </div>
+      <div class="modal-body">
+        <p class="muted-sm">Atur judul, tingkat (<code>Bab</code> atau <code>Sub Bab</code>), dan halaman mulai. Halaman akhir dihitung otomatis hingga bab/sub bab berikutnya.</p>
+        <div id="tocEditorRows" class="toc-editor-rows"></div>
+        <div>
+          <button id="btnAddTocRow" class="btn btn-secondary btn-sm">+ Tambah Bab / Sub Bab</button>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-ghost" data-close-modal="tocEditorModal">Batal</button>
+        <button id="btnSaveTocEditor" class="btn btn-primary">Simpan Daftar Isi</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script type="module" src="/app.js"></script>
+</body>
+
+</html>

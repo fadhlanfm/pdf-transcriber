@@ -1,0 +1,18 @@
+{
+  "name": "arab-pdf-transcriber",
+  "version": "1.0.0",
+  "description": "Local web-based Arabic PDF transcriber with hybrid Vision API (Gemini/OpenAI) and offline Tesseract OCR",
+  "type": "module",
+  "main": "server/index.js",
+  "scripts": {
+    "start": "node server/index.js",
+    "dev": "node --watch server/index.js"
+  },
+  "dependencies": {
+    "@napi-rs/canvas": "^0.1.70",
+    "express": "^5.1.0",
+    "multer": "^2.0.0",
+    "pdfjs-dist": "^5.0.375",
+    "tesseract.js": "^6.0.0"
+  }
+}
