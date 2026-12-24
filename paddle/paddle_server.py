@@ -45,14 +45,19 @@ def run_ocr(req: OcrRequest):
     except Exception as e:
         raise HTTPException(status_code=400, detail=f"Gambar tidak valid: {e}")
 
-    result = ocr.ocr(img_np, cls=True)
+    result = ocr.predict(img_np)
     lines = []
-    if result and result[0]:
-        for line in result[0]:
-            if line and len(line) >= 2 and line[1]:
-                text_val = line[1][0]
-                if text_val:
-                    lines.append(str(text_val).strip())
+    if result:
+        for res in result:
+            rec_texts = None
+            if hasattr(res, "get"):
+                rec_texts = res.get("rec_texts")
+            elif hasattr(res, "json") and isinstance(res.json, dict):
+                rec_texts = res.json.get("rec_texts") or (res.json.get("res") or {}).get("rec_texts")
+            if rec_texts:
+                for t in rec_texts:
+                    if t and str(t).strip():
+                        lines.append(str(t).strip())
 
     output_text = "\n".join(lines).strip()
     elapsed = time.time() - start
