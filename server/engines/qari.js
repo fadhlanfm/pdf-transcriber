@@ -11,7 +11,7 @@ export async function transcribeWithQari({ imageBuffer, settings, prompt, signal
   const apiKey = settings.qari?.apiKey || 'local';
   const endpoint = `${baseUrl}/chat/completions`;
   const dataUrl = `data:image/png;base64,${imageBuffer.toString('base64')}`;
-  const requestTimeoutMs = 120000;
+  const requestTimeoutMs = 600000;
 
   const body = {
     model,
