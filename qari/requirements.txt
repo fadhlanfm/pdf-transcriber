@@ -1,6 +1,7 @@
 fastapi
 uvicorn
 torch
+torchvision
 transformers
 qwen-vl-utils
 pillow

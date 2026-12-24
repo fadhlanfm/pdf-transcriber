@@ -7,7 +7,7 @@ import { cleanOutputText } from './openai.js';
  */
 export async function transcribeWithQari({ imageBuffer, settings, prompt, signal, onProgress }) {
   const baseUrl = (settings.qari?.baseUrl || 'http://127.0.0.1:8000/v1').replace(/\/+$/, '');
-  const model = settings.qari?.model || 'NAMAA-Space/Qari-OCR-0.2.2.1-VL-2B-Instruct';
+  const model = settings.qari?.model || 'NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct';
   const apiKey = settings.qari?.apiKey || 'local';
   const endpoint = `${baseUrl}/chat/completions`;
   const dataUrl = `data:image/png;base64,${imageBuffer.toString('base64')}`;

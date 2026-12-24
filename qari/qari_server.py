@@ -12,7 +12,7 @@ from pydantic import BaseModel
 from qwen_vl_utils import process_vision_info
 from transformers import AutoProcessor, Qwen2VLForConditionalGeneration
 
-MODEL_ID = os.environ.get("QARI_MODEL_ID", "NAMAA-Space/Qari-OCR-0.2.2.1-VL-2B-Instruct")
+MODEL_ID = os.environ.get("QARI_MODEL_ID", "NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct")
 DEVICE = "cuda" if torch.cuda.is_available() else "cpu"
 DTYPE = torch.bfloat16 if DEVICE == "cuda" else torch.float32
 

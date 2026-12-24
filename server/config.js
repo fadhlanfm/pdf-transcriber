@@ -42,7 +42,7 @@ export const DEFAULT_SETTINGS = {
   },
   qari: {
     baseUrl: 'http://127.0.0.1:8000/v1',
-    model: 'NAMAA-Space/Qari-OCR-0.2.2.1-VL-2B-Instruct',
+    model: 'NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct',
     apiKey: '',
   },
   prompt: DEFAULT_ARABIC_PROMPT,
