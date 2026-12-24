@@ -12,6 +12,8 @@ const state = {
   showSidebar: false,
   sidebarTab: 'toc', // 'toc' | 'pages'
   showWorkersPanel: true,
+  showActivityLogs: false,
+  activityLogs: [],
   toc: { source: 'none', pageOffset: 0, items: [] },
   currentSectionId: null,
   currentSectionText: '',
@@ -380,6 +382,11 @@ function connectSse(bookId) {
     const d = JSON.parse(e.data);
     state.activeJobInfo = { ...(state.activeJobInfo || {}), ...d };
     renderWorkersPanel();
+  });
+
+  es.addEventListener('activity_log', (e) => {
+    const entry = JSON.parse(e.data);
+    appendActivityLog(entry);
   });
 
   es.addEventListener('page_started', (e) => {
@@ -1581,6 +1588,18 @@ function wireEvents() {
     state.showWorkersPanel = !state.showWorkersPanel;
     updateProgressUI();
   });
+  $('btnToggleLogs').addEventListener('click', () => {
+    state.showActivityLogs = !state.showActivityLogs;
+    $('activityLogPanel').classList.toggle('hidden', !state.showActivityLogs);
+    $('btnToggleLogs').textContent = state.showActivityLogs ? 'Tutup Log' : 'Log Proses';
+  });
+  $('chkShowTechLog').addEventListener('change', (e) => {
+    document.body.classList.toggle('hide-tech-log', !e.target.checked);
+  });
+  $('btnClearLogs').addEventListener('click', () => {
+    state.activityLogs = [];
+    renderActivityLogs();
+  });
   $('btnStartResume').addEventListener('click', () => startJob({ mode: 'resume' }));
   $('btnRetryFailed').addEventListener('click', () => startJob({ mode: 'retry_failed' }));
   $('btnPauseJob').addEventListener('click', async () => {
@@ -1678,3 +1697,37 @@ async function init() {
 }
 
 init();
+
+function appendActivityLog(entry) {
+  if (!entry) return;
+  state.activityLogs.push(entry);
+  if (state.activityLogs.length > 100) state.activityLogs.shift();
+  renderActivityLogs();
+}
+
+function renderActivityLogs() {
+  const list = $('activityLogList');
+  if (!list) return;
+  if (!state.activityLogs.length) {
+    list.innerHTML = `<div class="activity-log-empty">Belum ada aktivitas. Mulai transkripsi untuk melihat log langsung.</div>`;
+    return;
+  }
+  const html = state.activityLogs
+    .slice()
+    .reverse()
+    .map((item) => {
+      const time = item.ts ? new Date(item.ts).toLocaleTimeString('id-ID', { hour12: false }) : '';
+      const who = item.workerId ? `Mesin ${item.workerId}` : 'Sistem';
+      const pageLabel = item.page ? ` • Hal ${item.page}` : '';
+      const level = item.level || 'info';
+      const human = escapeHtml(item.human || '');
+      const tech = item.tech ? `<div class="activity-log-tech">${escapeHtml(item.tech)}</div>` : '';
+      return `<div class="activity-log-item level-${escapeHtml(level)}">
+        <div class="activity-log-meta"><span>${time}</span><span>${who}${pageLabel}</span><span>${escapeHtml(item.stage || '')}</span></div>
+        <div class="activity-log-human">${human}</div>
+        ${tech}
+      </div>`;
+    })
+    .join('');
+  list.innerHTML = html;
+}

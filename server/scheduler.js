@@ -55,6 +55,7 @@ export function getActiveJobState(bookId) {
     workerCount: job.workerCount,
     totalTargetPages: job.totalTargetPages,
     workers: job.workers.map((w) => ({ ...w })),
+    logs: job.logs || [],
   };
 }
 
@@ -66,12 +67,26 @@ function buildPrompt(settings, keepHarakat) {
   return prompt;
 }
 
-async function runSinglePageEngine({ bookId, pageNum, engine, renderScale, keepHarakat, concurrency, signal }) {
+async function runSinglePageEngine({ bookId, pageNum, engine, renderScale, keepHarakat, concurrency, signal, onProgress }) {
   const settings = loadSettings();
   const prompt = buildPrompt(settings, keepHarakat);
 
   const startedAt = Date.now();
-  const { buffer } = await renderPageToPng(bookId, pageNum, { scale: renderScale });
+  onProgress?.({
+    stage: 'rendering',
+    level: 'info',
+    human: `Merender halaman ${pageNum} ke gambar PNG...`,
+    tech: `renderPageToPng(bookId=${bookId}, page=${pageNum}, scale=${renderScale})`,
+  });
+  const { buffer, cached } = await renderPageToPng(bookId, pageNum, { scale: renderScale });
+  onProgress?.({
+    stage: 'rendered',
+    level: 'info',
+    human: cached
+      ? `Gambar halaman ${pageNum} diambil dari cache (${(buffer.length / 1024).toFixed(0)} KB).`
+      : `Gambar halaman ${pageNum} siap (${(buffer.length / 1024).toFixed(0)} KB, ${Date.now() - startedAt} ms).`,
+    tech: `PNG ready cached=${cached} bytes=${buffer.length} renderMs=${Date.now() - startedAt}`,
+  });
 
   if (signal?.aborted) {
     throw new Error('Dibatalkan');
@@ -79,9 +94,9 @@ async function runSinglePageEngine({ bookId, pageNum, engine, renderScale, keepH
 
   let result;
   if (engine === 'gemini') {
-    result = await transcribeWithGemini({ imageBuffer: buffer, settings, prompt, signal });
+    result = await transcribeWithGemini({ imageBuffer: buffer, settings, prompt, signal, onProgress });
   } else if (engine === 'openai') {
-    result = await transcribeWithOpenAI({ imageBuffer: buffer, settings, prompt, signal });
+    result = await transcribeWithOpenAI({ imageBuffer: buffer, settings, prompt, signal, onProgress });
   } else if (engine === 'tesseract') {
     result = await transcribeWithTesseract({
       imageBuffer: buffer,
@@ -238,8 +253,19 @@ export async function startBookTranscription(bookId, overrideOptions = {}) {
     workerCount: shards.length,
     totalTargetPages: targetPages.length,
     workers,
+    logs: [],
   };
   activeJobs.set(bookId, job);
+
+  const emitLog = (entry) => {
+    const item = {
+      ts: new Date().toISOString(),
+      ...entry,
+    };
+    job.logs.push(item);
+    if (job.logs.length > 100) job.logs.shift();
+    emitEvent(bookId, 'activity_log', item);
+  };
 
   const emitWorkersSnapshot = () => {
     emitEvent(bookId, 'workers_update', {
@@ -292,6 +318,7 @@ export async function startBookTranscription(bookId, overrideOptions = {}) {
                 keepHarakat,
                 concurrency: job.workerCount,
                 signal: abortController.signal,
+                onProgress: (ev) => emitLog({ workerId: worker.id, page: pageNum, ...ev }),
               });
 
               const saved = savePageData(bookId, pageNum, {

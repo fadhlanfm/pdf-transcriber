@@ -1514,3 +1514,92 @@ input:focus, select:focus, textarea:focus {
   position: relative;
   z-index: 2;
 }
+
+/* Live Activity Log Panel */
+.activity-log-panel {
+  background: var(--surface);
+  border-bottom: 1px solid var(--border);
+  padding: 10px 16px;
+}
+.activity-log-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 8px;
+}
+.activity-log-title {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--text);
+}
+.activity-log-controls {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+.activity-log-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 12px;
+  color: var(--text-muted);
+  cursor: pointer;
+}
+.activity-log-list {
+  max-height: 220px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 12px;
+}
+.activity-log-empty {
+  color: var(--text-muted);
+  font-style: italic;
+  padding: 6px 0;
+}
+.activity-log-item {
+  border-left: 3px solid var(--border);
+  background: var(--bg);
+  padding: 6px 10px;
+  border-radius: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+.activity-log-item.level-warn {
+  border-left-color: #d97706;
+  background: rgba(217, 119, 6, 0.08);
+}
+.activity-log-item.level-error {
+  border-left-color: #dc2626;
+  background: rgba(220, 38, 38, 0.08);
+}
+.activity-log-item.level-success {
+  border-left-color: #059669;
+}
+.activity-log-meta {
+  font-size: 11px;
+  color: var(--text-muted);
+  display: flex;
+  gap: 8px;
+}
+.activity-log-human {
+  color: var(--text);
+  font-weight: 500;
+}
+.activity-log-tech {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 11px;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  word-break: break-word;
+  background: var(--surface-alt);
+  padding: 4px 6px;
+  border-radius: 4px;
+}
+body.hide-tech-log .activity-log-tech {
+  display: none;
+}

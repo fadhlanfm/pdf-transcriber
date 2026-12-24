@@ -213,6 +213,7 @@
       </div>
       <div class="progress-strip-actions">
         <button id="btnToggleWorkers" class="btn btn-ghost btn-sm hidden">Lihat Mesin</button>
+        <button id="btnToggleLogs" class="btn btn-ghost btn-sm">Log Proses</button>
         <button id="btnStartResume" class="btn btn-primary btn-sm">Mulai / Lanjutkan</button>
         <button id="btnRetryFailed" class="btn btn-secondary btn-sm hidden">Ulangi Gagal</button>
         <button id="btnPauseJob" class="btn btn-danger btn-sm hidden">Jeda</button>
@@ -222,6 +223,23 @@
 
     <!-- Live Multi-Machine Grid -->
     <div id="workersPanel" class="workers-panel hidden"></div>
+
+    <!-- Live Activity / Diagnostic Log Panel -->
+    <div id="activityLogPanel" class="activity-log-panel hidden">
+      <div class="activity-log-header">
+        <span class="activity-log-title">Log Aktivitas Belakang Layar (Bahasa Manusia &amp; Teknis)</span>
+        <div class="activity-log-controls">
+          <label class="activity-log-toggle">
+            <input type="checkbox" id="chkShowTechLog" checked />
+            Detail Teknis / Response Server
+          </label>
+          <button id="btnClearLogs" class="btn btn-ghost btn-xs">Bersihkan</button>
+        </div>
+      </div>
+      <div id="activityLogList" class="activity-log-list">
+        <div class="activity-log-empty">Belum ada aktivitas. Mulai transkripsi untuk melihat log langsung.</div>
+      </div>
+    </div>
 
     <!-- Workspace: Sidebar + Reading Canvas + Optional PDF Preview -->
     <div class="reader-workspace" id="readerWorkspace">
