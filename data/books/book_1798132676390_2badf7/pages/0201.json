@@ -1,0 +1,11 @@
+{
+  "page": 201,
+  "status": "done",
+  "text": "الصورة مظلمة تماماً ولا تظهر فيها أي نصوك عربية يمكن نسخها.",
+  "engine": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "durationMs": 9037,
+  "error": null,
+  "updatedAt": "2026-12-24T17:37:57.904Z",
+  "edited": false
+}

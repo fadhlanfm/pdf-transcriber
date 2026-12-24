@@ -1,0 +1,11 @@
+{
+  "page": 74,
+  "status": "done",
+  "text": "الصورة مظلمة تماماً ولا تظهر فيها أي نصوب عربية أو كتابة. يرجى تزويدي بصورة واضحة لكي أتمكن من نسخها بدقة.",
+  "engine": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "durationMs": 5026,
+  "error": null,
+  "updatedAt": "2026-12-24T17:30:19.181Z",
+  "edited": false
+}

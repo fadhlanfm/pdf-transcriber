@@ -1,0 +1,11 @@
+{
+  "page": 84,
+  "status": "done",
+  "text": "لا توجد أي نصوص أو محتويات مقروءة في الصورة المقدمة، فهي سوداء تماماً.",
+  "engine": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "durationMs": 1611,
+  "error": null,
+  "updatedAt": "2026-12-24T17:30:53.174Z",
+  "edited": false
+}

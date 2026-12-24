@@ -1,0 +1,11 @@
+{
+  "page": 199,
+  "status": "done",
+  "text": "لا يوجد نص ظاهر في الصورة المقدمة، فهي سوداء بالكامل.",
+  "engine": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "durationMs": 4128,
+  "error": null,
+  "updatedAt": "2026-12-24T17:37:47.232Z",
+  "edited": false
+}

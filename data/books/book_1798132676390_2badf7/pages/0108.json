@@ -1,0 +1,11 @@
+{
+  "page": 108,
+  "status": "done",
+  "text": "الصورة سوداء تماماً ولا تحتوي على أي نص مرئي لنسخه.",
+  "engine": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "durationMs": 1020,
+  "error": null,
+  "updatedAt": "2026-12-24T17:32:19.737Z",
+  "edited": false
+}

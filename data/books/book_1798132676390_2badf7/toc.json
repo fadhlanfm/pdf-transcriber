@@ -1,0 +1,98 @@
+{
+  "source": "pdf_outline",
+  "pageOffset": 0,
+  "detectedAt": "2026-12-24T17:17:56.835Z",
+  "updatedAt": "2026-12-24T17:17:56.835Z",
+  "items": [
+    {
+      "id": "bab_1",
+      "title": "الخوارج _ نشأتهم , فرقهم , صفاتهم , الرد على أبرز عقائدهم",
+      "level": 1,
+      "startPage": 1,
+      "endPage": 6,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_2",
+      "title": "المقدمة",
+      "level": 1,
+      "startPage": 7,
+      "endPage": 14,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_3",
+      "title": "الفصل الأول : نشأة الخوارج , ومسماهم , وألقابهم , وفرقهم",
+      "level": 1,
+      "startPage": 15,
+      "endPage": 76,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_4",
+      "title": "الفصل الثاني : صفات الخوارج",
+      "level": 1,
+      "startPage": 77,
+      "endPage": 106,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_5",
+      "title": "الفصل الثالث : عقيدة الخوارج في مرتكب الكبيرة والرد عليهم",
+      "level": 1,
+      "startPage": 107,
+      "endPage": 170,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_6",
+      "title": "الفصل الرابع : عقيدة الخوارج في الإمامة العظمى والأمر بالمعروف والنهي عن المنكر",
+      "level": 1,
+      "startPage": 171,
+      "endPage": 226,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_7",
+      "title": "الفصل الخامس : موقف الخوارج من المخالفين لهم",
+      "level": 1,
+      "startPage": 227,
+      "endPage": 252,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_8",
+      "title": "الخاتمة",
+      "level": 1,
+      "startPage": 253,
+      "endPage": 256,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_9",
+      "title": "المصادر والمراجع",
+      "level": 1,
+      "startPage": 257,
+      "endPage": 266,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_10",
+      "title": "فهرس الموضوعات",
+      "level": 1,
+      "startPage": 267,
+      "endPage": 276,
+      "manualEndPage": false,
+      "parentId": null
+    }
+  ]
+}

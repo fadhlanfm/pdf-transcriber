@@ -1,0 +1,11 @@
+{
+  "page": 166,
+  "status": "done",
+  "text": "الصورة مظلمة تماماً ولا تظهر فيها أي نصوص، يرجى تزويدي بصورة واضحة لقراءة النص منها.",
+  "engine": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "durationMs": 1119,
+  "error": null,
+  "updatedAt": "2026-12-24T17:35:43.475Z",
+  "edited": false
+}

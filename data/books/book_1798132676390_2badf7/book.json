@@ -1,0 +1,25 @@
+{
+  "id": "book_1798132676390_2badf7",
+  "title": "الخوارج نشأتهم، فرقهم، صفاتهم، الرد على أبرز عقائدهم",
+  "originalFilename": "Ø§ÙØ®ÙØ§Ø±Ø¬ ÙØ´Ø£ØªÙÙØ ÙØ±ÙÙÙØ ØµÙØ§ØªÙÙØ Ø§ÙØ±Ø¯ Ø¹ÙÙ Ø£Ø¨Ø±Ø² Ø¹ÙØ§Ø¦Ø¯ÙÙ.pdf",
+  "totalPages": 276,
+  "createdAt": "2026-12-24T17:17:56.395Z",
+  "updatedAt": "2026-12-24T17:49:01.521Z",
+  "status": "completed",
+  "options": {
+    "engine": "gemini",
+    "workerCount": 1,
+    "batchSize": 10,
+    "concurrency": 1,
+    "renderScale": 2,
+    "startPage": 1,
+    "endPage": 276,
+    "keepHarakat": false
+  },
+  "stats": {
+    "completed": 276,
+    "failed": 0,
+    "processing": 0,
+    "pending": 0
+  }
+}

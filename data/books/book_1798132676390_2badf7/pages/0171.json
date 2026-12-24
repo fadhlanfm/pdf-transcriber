@@ -1,0 +1,11 @@
+{
+  "page": 171,
+  "status": "done",
+  "text": "الصورـة مظلمـة تـمامـاً ولا يظهـر فيهـا أي نـص عـربـي لنسخـه.",
+  "engine": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "durationMs": 1166,
+  "error": null,
+  "updatedAt": "2026-12-24T17:35:51.746Z",
+  "edited": false
+}

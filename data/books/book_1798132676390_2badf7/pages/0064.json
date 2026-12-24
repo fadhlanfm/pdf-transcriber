@@ -1,0 +1,11 @@
+{
+  "page": 64,
+  "status": "done",
+  "text": "الصورة التي أرسلتها سوداء بالكامل ولا تحتوي على أي نصوص أو صفحات كتب ليتم نسخها. يرجى تزويدي بصورة واضحة للنص المطلوب.",
+  "engine": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "durationMs": 3738,
+  "error": null,
+  "updatedAt": "2026-12-24T17:29:36.855Z",
+  "edited": false
+}

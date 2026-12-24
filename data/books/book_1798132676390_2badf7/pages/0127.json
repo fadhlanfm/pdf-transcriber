@@ -1,0 +1,11 @@
+{
+  "page": 127,
+  "status": "done",
+  "text": "عذراً، الصورة المقدمة سوداء تماماً ولا تحتوي على أي نص مرئي لنسخه. يرجى تزويدي بصورة واضحة تحتوي على نص لأقوم بتفريغه بدقة.",
+  "engine": "gemini",
+  "model": "gemini-3.5-flash-lite",
+  "durationMs": 4945,
+  "error": null,
+  "updatedAt": "2026-12-24T17:33:25.851Z",
+  "edited": false
+}
