@@ -3,6 +3,10 @@ import io
 import os
 import time
 
+# Workaround for PaddlePaddle 3.3 oneDNN PIR bug on Windows CPU
+os.environ["FLAGS_use_mkldnn"] = "0"
+os.environ["FLAGS_enable_pir_api"] = "0"
+
 import numpy as np
 from fastapi import FastAPI, HTTPException
 from paddleocr import PaddleOCR
@@ -10,9 +14,9 @@ from PIL import Image
 from pydantic import BaseModel
 
 LANG = os.environ.get("PADDLE_LANG", "ar")
-print(f"[PaddleOCR] Initializing lang='{LANG}' on CPU...")
+print(f"[PaddleOCR] Initializing lang='{LANG}' on CPU (mkldnn=False)...")
 t0 = time.time()
-ocr = PaddleOCR(use_angle_cls=True, lang=LANG)
+ocr = PaddleOCR(use_textline_orientation=True, lang=LANG, enable_mkldnn=False)
 print(f"[PaddleOCR] Ready in {time.time() - t0:.1f}s")
 
 app = FastAPI(title="PaddleOCR Local Arabic Server")
