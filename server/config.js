@@ -40,10 +40,6 @@ export const DEFAULT_SETTINGS = {
     lang: 'ara',
     preserveInterwordSpaces: '1',
   },
-  paddle: {
-    baseUrl: 'http://127.0.0.1:8001',
-    lang: 'ar',
-  },
   prompt: DEFAULT_ARABIC_PROMPT,
 };
 
@@ -76,11 +72,6 @@ export function loadSettings() {
       apiKey: raw.openai?.apiKey || process.env.OPENAI_API_KEY || '',
     },
     tesseract: { ...DEFAULT_SETTINGS.tesseract, ...(raw.tesseract || {}) },
-    paddle: {
-      ...DEFAULT_SETTINGS.paddle,
-      ...(raw.paddle || {}),
-      baseUrl: raw.paddle?.baseUrl || process.env.PADDLE_BASE_URL || DEFAULT_SETTINGS.paddle.baseUrl,
-    },
     prompt: raw.prompt || DEFAULT_SETTINGS.prompt,
   };
 }
@@ -111,10 +102,6 @@ export function saveSettings(partial) {
       preserveInterwordSpaces:
         partial.tesseract?.preserveInterwordSpaces ?? current.tesseract.preserveInterwordSpaces,
     },
-    paddle: {
-      baseUrl: (partial.paddle?.baseUrl?.trim() || current.paddle.baseUrl).replace(/\/+$/, ''),
-      lang: partial.paddle?.lang?.trim() || current.paddle.lang,
-    },
     prompt: typeof partial.prompt === 'string' && partial.prompt.trim() ? partial.prompt : DEFAULT_SETTINGS.prompt,
   };
   fs.writeFileSync(SETTINGS_FILE, JSON.stringify(next, null, 2), 'utf8');
@@ -137,10 +124,6 @@ export function sanitizeSettingsForClient(settings) {
       baseUrl: settings.openai.baseUrl,
     },
     tesseract: { ...settings.tesseract },
-    paddle: {
-      baseUrl: settings.paddle?.baseUrl || DEFAULT_SETTINGS.paddle.baseUrl,
-      lang: settings.paddle?.lang || DEFAULT_SETTINGS.paddle.lang,
-    },
     prompt: settings.prompt,
   };
 }

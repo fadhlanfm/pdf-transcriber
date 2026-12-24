@@ -3,5 +3,3 @@ data/
 .env
 *.log
 .DS_Store
-paddle/.venv/
-paddle/__pycache__/

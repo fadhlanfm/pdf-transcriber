@@ -10,7 +10,6 @@ import { renderPageToPng } from './pdfRenderer.js';
 import { transcribeWithGemini } from './engines/gemini.js';
 import { transcribeWithOpenAI } from './engines/openai.js';
 import { transcribeWithTesseract } from './engines/tesseract.js';
-import { transcribeWithPaddle } from './engines/paddle.js';
 
 // Active jobs keyed by bookId
 const activeJobs = new Map();
@@ -105,8 +104,6 @@ async function runSinglePageEngine({ bookId, pageNum, engine, renderScale, keepH
       workerCount: concurrency,
       signal,
     });
-  } else if (engine === 'paddle') {
-    result = await transcribeWithPaddle({ imageBuffer: buffer, settings, signal, onProgress });
   } else {
     throw new Error(`Engine tidak dikenal: ${engine}`);
   }
@@ -123,10 +120,6 @@ function resolveWorkerCount(totalTargetPages, engine, requestedWorkerCount) {
     const maxLocal = 4;
     if (req > 0) return Math.max(1, Math.min(maxLocal, req, totalTargetPages));
     return Math.max(1, Math.min(maxLocal, totalTargetPages));
-  }
-
-  if (engine === 'paddle') {
-    return req > 0 ? Math.max(1, Math.min(2, req, totalTargetPages)) : 1;
   }
 
   // Vision API (Gemini / OpenAI)
