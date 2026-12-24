@@ -45,6 +45,10 @@ export const DEFAULT_SETTINGS = {
     model: 'NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct',
     apiKey: '',
   },
+  paddle: {
+    baseUrl: 'http://127.0.0.1:8001',
+    lang: 'ar',
+  },
   prompt: DEFAULT_ARABIC_PROMPT,
 };
 
@@ -81,6 +85,11 @@ export function loadSettings() {
       ...DEFAULT_SETTINGS.qari,
       ...(raw.qari || {}),
       baseUrl: raw.qari?.baseUrl || process.env.QARI_BASE_URL || DEFAULT_SETTINGS.qari.baseUrl,
+    },
+    paddle: {
+      ...DEFAULT_SETTINGS.paddle,
+      ...(raw.paddle || {}),
+      baseUrl: raw.paddle?.baseUrl || process.env.PADDLE_BASE_URL || DEFAULT_SETTINGS.paddle.baseUrl,
     },
     prompt: raw.prompt || DEFAULT_SETTINGS.prompt,
   };
@@ -120,6 +129,10 @@ export function saveSettings(partial) {
           ? partial.qari.apiKey.trim()
           : current.qari.apiKey,
     },
+    paddle: {
+      baseUrl: (partial.paddle?.baseUrl?.trim() || current.paddle.baseUrl).replace(/\/+$/, ''),
+      lang: partial.paddle?.lang?.trim() || current.paddle.lang,
+    },
     prompt: typeof partial.prompt === 'string' && partial.prompt.trim() ? partial.prompt : DEFAULT_SETTINGS.prompt,
   };
   fs.writeFileSync(SETTINGS_FILE, JSON.stringify(next, null, 2), 'utf8');
@@ -146,6 +159,10 @@ export function sanitizeSettingsForClient(settings) {
       baseUrl: settings.qari?.baseUrl || DEFAULT_SETTINGS.qari.baseUrl,
       model: settings.qari?.model || DEFAULT_SETTINGS.qari.model,
       hasApiKey: Boolean(settings.qari?.apiKey),
+    },
+    paddle: {
+      baseUrl: settings.paddle?.baseUrl || DEFAULT_SETTINGS.paddle.baseUrl,
+      lang: settings.paddle?.lang || DEFAULT_SETTINGS.paddle.lang,
     },
     prompt: settings.prompt,
   };

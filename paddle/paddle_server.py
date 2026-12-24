@@ -1,0 +1,60 @@
+import base64
+import io
+import os
+import time
+
+import numpy as np
+from fastapi import FastAPI, HTTPException
+from paddleocr import PaddleOCR
+from PIL import Image
+from pydantic import BaseModel
+
+LANG = os.environ.get("PADDLE_LANG", "ar")
+print(f"[PaddleOCR] Initializing lang='{LANG}' on CPU...")
+t0 = time.time()
+ocr = PaddleOCR(use_angle_cls=True, lang=LANG)
+print(f"[PaddleOCR] Ready in {time.time() - t0:.1f}s")
+
+app = FastAPI(title="PaddleOCR Local Arabic Server")
+
+
+class OcrRequest(BaseModel):
+    image: str
+
+
+def decode_data_url(url: str) -> np.ndarray:
+    if url.startswith("data:image/"):
+        _, b64 = url.split(",", 1)
+    else:
+        b64 = url
+    raw = base64.b64decode(b64)
+    img = Image.open(io.BytesIO(raw)).convert("RGB")
+    return np.array(img)
+
+
+@app.get("/health")
+def health():
+    return {"status": "ok", "engine": "paddleocr", "lang": LANG, "device": "cpu"}
+
+
+@app.post("/ocr")
+def run_ocr(req: OcrRequest):
+    start = time.time()
+    try:
+        img_np = decode_data_url(req.image)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=f"Gambar tidak valid: {e}")
+
+    result = ocr.ocr(img_np, cls=True)
+    lines = []
+    if result and result[0]:
+        for line in result[0]:
+            if line and len(line) >= 2 and line[1]:
+                text_val = line[1][0]
+                if text_val:
+                    lines.append(str(text_val).strip())
+
+    output_text = "\n".join(lines).strip()
+    elapsed = time.time() - start
+    print(f"[PaddleOCR] Transcribed {len(lines)} lines ({len(output_text)} chars) in {elapsed:.1f}s")
+    return {"text": output_text, "lines": len(lines), "durationMs": int(elapsed * 1000)}

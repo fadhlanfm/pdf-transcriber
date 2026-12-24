@@ -5,3 +5,5 @@ data/
 .DS_Store
 qari/.venv/
 qari/__pycache__/
+paddle/.venv/
+paddle/__pycache__/

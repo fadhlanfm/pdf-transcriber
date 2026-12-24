@@ -1,0 +1,6 @@
+fastapi
+uvicorn
+paddlepaddle
+paddleocr
+pillow
+numpy
