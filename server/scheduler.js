@@ -383,6 +383,29 @@ export async function startBookTranscription(bookId, overrideOptions = {}) {
                 stats,
               });
               emitWorkersSnapshot();
+
+              // Auto-pause on systemic errors (offline local server, missing key, quota exhausted)
+              const errMsg = String(err.message || '').toLowerCase();
+              if (
+                errMsg.includes('belum berjalan') ||
+                errMsg.includes('econnrefused') ||
+                errMsg.includes('api key') ||
+                errMsg.includes('exceeded your current quota')
+              ) {
+                emitLog({
+                  workerId: worker.id,
+                  page: pageNum,
+                  stage: 'auto_pause',
+                  level: 'error',
+                  human: `Proses dijeda otomatis karena error sistem: ${err.message}`,
+                  tech: `Auto-abort triggered on systemic error`,
+                });
+                abortController.abort();
+                worker.status = 'paused';
+                worker.currentPage = null;
+                emitWorkersSnapshot();
+                return;
+              }
             }
           }
 
@@ -422,9 +445,23 @@ export async function startBookTranscription(bookId, overrideOptions = {}) {
 
 export function pauseBookTranscription(bookId) {
   const job = activeJobs.get(bookId);
-  if (!job) return false;
-  job.paused = true;
-  job.abortController.abort();
+  if (job) {
+    job.paused = true;
+    job.abortController.abort();
+    return true;
+  }
+  // Fallback: clear stale "running"/"processing" state even if job is no longer in memory
+  const meta = getBookMeta(bookId);
+  if (!meta) return false;
+  for (let p = 1; p <= meta.totalPages; p++) {
+    const d = getPageData(bookId, p);
+    if (d.status === 'processing') {
+      savePageData(bookId, p, { ...d, status: d.text ? 'done' : 'pending', error: null });
+    }
+  }
+  const stats = computeBookStats(bookId, meta.totalPages);
+  updateBookMeta(bookId, (m) => ({ ...m, status: 'paused', stats }));
+  emitEvent(bookId, 'job_paused', { stats });
   return true;
 }
 
