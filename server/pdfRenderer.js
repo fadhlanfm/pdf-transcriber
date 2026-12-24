@@ -10,6 +10,15 @@ import { getBookPdfPath, getPageImagePath } from './store.js';
 // Use a simple LRU limit so memory stays bounded.
 const MAX_OPEN_DOCS = 3;
 const docCache = new Map();
+const docLoadingPromises = new Map();
+const renderQueues = new Map();
+
+function enqueueRender(bookId, task) {
+  const prev = renderQueues.get(bookId) || Promise.resolve();
+  const next = prev.then(task, task);
+  renderQueues.set(bookId, next.catch(() => {}));
+  return next;
+}
 
 function getPdfJsAssetUrls() {
   const pdfjsDir = path.join(ROOT_DIR, 'node_modules', 'pdfjs-dist');
@@ -68,25 +77,37 @@ async function getCachedDoc(bookId) {
     return entry.doc;
   }
 
+  if (docLoadingPromises.has(bookId)) {
+    return docLoadingPromises.get(bookId);
+  }
+
   const pdfPath = getBookPdfPath(bookId);
   if (!fs.existsSync(pdfPath)) {
     throw new Error(`File PDF tidak ditemukan untuk buku ${bookId}`);
   }
-  const doc = await openPdfDocumentFromPath(pdfPath);
-  docCache.set(bookId, { doc });
+  const loadPromise = (async () => {
+    const doc = await openPdfDocumentFromPath(pdfPath);
+    docCache.set(bookId, { doc });
 
-  while (docCache.size > MAX_OPEN_DOCS) {
-    const oldestKey = docCache.keys().next().value;
-    const oldest = docCache.get(oldestKey);
-    docCache.delete(oldestKey);
-    try {
-      await oldest.doc.destroy();
-    } catch {
-      // ignore destroy errors
+    while (docCache.size > MAX_OPEN_DOCS) {
+      const oldestKey = docCache.keys().next().value;
+      const oldest = docCache.get(oldestKey);
+      docCache.delete(oldestKey);
+      try {
+        await oldest.doc.destroy();
+      } catch {
+        // ignore destroy errors
+      }
     }
-  }
+    return doc;
+  })();
 
-  return doc;
+  docLoadingPromises.set(bookId, loadPromise);
+  try {
+    return await loadPromise;
+  } finally {
+    docLoadingPromises.delete(bookId);
+  }
 }
 
 export async function releaseCachedDoc(bookId) {
@@ -110,41 +131,47 @@ export async function renderPageToPng(bookId, pageNum, { scale = 2.0, force = fa
     return { buffer: fs.readFileSync(imgPath), path: imgPath, cached: true };
   }
 
-  const doc = await getCachedDoc(bookId);
-  if (pageNum < 1 || pageNum > doc.numPages) {
-    throw new Error(`Nomor halaman ${pageNum} di luar rentang (1-${doc.numPages})`);
-  }
+  return enqueueRender(bookId, async () => {
+    if (!force && fs.existsSync(imgPath)) {
+      return { buffer: fs.readFileSync(imgPath), path: imgPath, cached: true };
+    }
 
-  const page = await doc.getPage(pageNum);
-  const viewport = page.getViewport({ scale });
-  const canvasFactory = new NodeCanvasFactory();
-  const canvasAndContext = canvasFactory.create(
-    Math.ceil(viewport.width),
-    Math.ceil(viewport.height)
-  );
+    const doc = await getCachedDoc(bookId);
+    if (pageNum < 1 || pageNum > doc.numPages) {
+      throw new Error(`Nomor halaman ${pageNum} di luar rentang (1-${doc.numPages})`);
+    }
 
-  // Fill white background so transparent PDFs render cleanly for OCR
-  canvasAndContext.context.fillStyle = '#ffffff';
-  canvasAndContext.context.fillRect(
-    0,
-    0,
-    canvasAndContext.canvas.width,
-    canvasAndContext.canvas.height
-  );
+    const page = await doc.getPage(pageNum);
+    const viewport = page.getViewport({ scale });
+    const canvasFactory = new NodeCanvasFactory();
+    const canvasAndContext = canvasFactory.create(
+      Math.ceil(viewport.width),
+      Math.ceil(viewport.height)
+    );
 
-  await page.render({
-    canvasContext: canvasAndContext.context,
-    viewport,
-    canvasFactory,
-    background: 'white',
-  }).promise;
+    // Fill white background so transparent PDFs render cleanly for OCR
+    canvasAndContext.context.fillStyle = '#ffffff';
+    canvasAndContext.context.fillRect(
+      0,
+      0,
+      canvasAndContext.canvas.width,
+      canvasAndContext.canvas.height
+    );
 
-  const buffer = canvasAndContext.canvas.toBuffer('image/png');
-  fs.mkdirSync(path.dirname(imgPath), { recursive: true });
-  fs.writeFileSync(imgPath, buffer);
+    await page.render({
+      canvasContext: canvasAndContext.context,
+      viewport,
+      canvasFactory,
+      background: 'white',
+    }).promise;
 
-  page.cleanup();
-  canvasFactory.destroy(canvasAndContext);
+    const buffer = canvasAndContext.canvas.toBuffer('image/png');
+    fs.mkdirSync(path.dirname(imgPath), { recursive: true });
+    fs.writeFileSync(imgPath, buffer);
 
-  return { buffer, path: imgPath, cached: false };
+    page.cleanup();
+    canvasFactory.destroy(canvasAndContext);
+
+    return { buffer, path: imgPath, cached: false };
+  });
 }

@@ -13,7 +13,7 @@ function sleep(ms, signal) {
   });
 }
 
-function cleanOutputText(text) {
+export function cleanOutputText(text) {
   let out = (text || '').trim();
   // Strip accidental markdown code fences if the model wrapped the output
   if (out.startsWith('```')) {
@@ -51,15 +51,22 @@ export async function transcribeWithGemini({ imageBuffer, settings, prompt, sign
   };
 
   const maxAttempts = 4;
+  const requestTimeoutMs = 45000;
   let lastError = null;
 
   for (let attempt = 1; attempt <= maxAttempts; attempt++) {
+    const attemptController = new AbortController();
+    const onParentAbort = () => attemptController.abort(signal?.reason);
+    if (signal?.aborted) throw new Error('Dibatalkan');
+    signal?.addEventListener('abort', onParentAbort, { once: true });
+    const timeoutId = setTimeout(() => attemptController.abort(new Error('Timeout')), requestTimeoutMs);
+
     try {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify(body),
-        signal,
+        signal: attemptController.signal,
       });
 
       if (!res.ok) {
@@ -105,6 +112,9 @@ export async function transcribeWithGemini({ imageBuffer, settings, prompt, sign
         continue;
       }
       throw err;
+    } finally {
+      clearTimeout(timeoutId);
+      signal?.removeEventListener('abort', onParentAbort);
     }
   }
 
