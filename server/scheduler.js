@@ -10,7 +10,6 @@ import { renderPageToPng } from './pdfRenderer.js';
 import { transcribeWithGemini } from './engines/gemini.js';
 import { transcribeWithOpenAI } from './engines/openai.js';
 import { transcribeWithTesseract } from './engines/tesseract.js';
-import { transcribeWithQari } from './engines/qari.js';
 import { transcribeWithPaddle } from './engines/paddle.js';
 
 // Active jobs keyed by bookId
@@ -106,8 +105,6 @@ async function runSinglePageEngine({ bookId, pageNum, engine, renderScale, keepH
       workerCount: concurrency,
       signal,
     });
-  } else if (engine === 'qari') {
-    result = await transcribeWithQari({ imageBuffer: buffer, settings, prompt, signal, onProgress });
   } else if (engine === 'paddle') {
     result = await transcribeWithPaddle({ imageBuffer: buffer, settings, signal, onProgress });
   } else {
@@ -128,7 +125,7 @@ function resolveWorkerCount(totalTargetPages, engine, requestedWorkerCount) {
     return Math.max(1, Math.min(maxLocal, totalTargetPages));
   }
 
-  if (engine === 'qari' || engine === 'paddle') {
+  if (engine === 'paddle') {
     return req > 0 ? Math.max(1, Math.min(2, req, totalTargetPages)) : 1;
   }
 

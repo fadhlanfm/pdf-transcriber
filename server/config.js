@@ -40,11 +40,6 @@ export const DEFAULT_SETTINGS = {
     lang: 'ara',
     preserveInterwordSpaces: '1',
   },
-  qari: {
-    baseUrl: 'http://127.0.0.1:8000/v1',
-    model: 'NAMAA-Space/Qari-OCR-v0.3-VL-2B-Instruct',
-    apiKey: '',
-  },
   paddle: {
     baseUrl: 'http://127.0.0.1:8001',
     lang: 'ar',
@@ -81,11 +76,6 @@ export function loadSettings() {
       apiKey: raw.openai?.apiKey || process.env.OPENAI_API_KEY || '',
     },
     tesseract: { ...DEFAULT_SETTINGS.tesseract, ...(raw.tesseract || {}) },
-    qari: {
-      ...DEFAULT_SETTINGS.qari,
-      ...(raw.qari || {}),
-      baseUrl: raw.qari?.baseUrl || process.env.QARI_BASE_URL || DEFAULT_SETTINGS.qari.baseUrl,
-    },
     paddle: {
       ...DEFAULT_SETTINGS.paddle,
       ...(raw.paddle || {}),
@@ -121,14 +111,6 @@ export function saveSettings(partial) {
       preserveInterwordSpaces:
         partial.tesseract?.preserveInterwordSpaces ?? current.tesseract.preserveInterwordSpaces,
     },
-    qari: {
-      baseUrl: (partial.qari?.baseUrl?.trim() || current.qari.baseUrl).replace(/\/+$/, ''),
-      model: partial.qari?.model?.trim() || current.qari.model,
-      apiKey:
-        partial.qari?.apiKey !== undefined && partial.qari.apiKey !== '__UNCHANGED__'
-          ? partial.qari.apiKey.trim()
-          : current.qari.apiKey,
-    },
     paddle: {
       baseUrl: (partial.paddle?.baseUrl?.trim() || current.paddle.baseUrl).replace(/\/+$/, ''),
       lang: partial.paddle?.lang?.trim() || current.paddle.lang,
@@ -155,11 +137,6 @@ export function sanitizeSettingsForClient(settings) {
       baseUrl: settings.openai.baseUrl,
     },
     tesseract: { ...settings.tesseract },
-    qari: {
-      baseUrl: settings.qari?.baseUrl || DEFAULT_SETTINGS.qari.baseUrl,
-      model: settings.qari?.model || DEFAULT_SETTINGS.qari.model,
-      hasApiKey: Boolean(settings.qari?.apiKey),
-    },
     paddle: {
       baseUrl: settings.paddle?.baseUrl || DEFAULT_SETTINGS.paddle.baseUrl,
       lang: settings.paddle?.lang || DEFAULT_SETTINGS.paddle.lang,
