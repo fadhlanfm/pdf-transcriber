@@ -62,6 +62,12 @@
     </section>
 
     <section class="upload-card">
+      <div class="upload-mode-tabs">
+        <button type="button" id="tabUploadPdf" class="seg-btn active">Upload PDF</button>
+        <button type="button" id="tabImportTxt" class="seg-btn">Import .TXT</button>
+      </div>
+
+      <div id="pdfUploadPane">
       <div id="dropzone" class="dropzone" tabindex="0">
         <input type="file" id="pdfFileInput" accept="application/pdf,.pdf" hidden />
         <div class="dropzone-icon">📄</div>
@@ -130,6 +136,34 @@
         <div class="upload-btns">
           <button id="btnUploadOnly" class="btn btn-secondary" disabled>Simpan Tanpa Mulai</button>
           <button id="btnUploadAndStart" class="btn btn-primary" disabled>Upload &amp; Mulai Transkripsi</button>
+        </div>
+      </div>
+      </div>
+
+      <div id="txtImportPane" class="hidden">
+        <div id="txtDropzone" class="dropzone" tabindex="0">
+          <input type="file" id="txtFileInput" accept=".txt,text/plain,.md" hidden />
+          <div class="dropzone-icon">📝</div>
+          <div class="dropzone-title" id="txtDropzoneLabel">Tarik &amp; lepas file .txt di sini, atau klik untuk memilih</div>
+          <div class="dropzone-sub" id="txtDropzoneSub">Mendukung penanda <code>---------- صفحة 1 ----------</code>, <code>========== صفحة 1 ==========</code>, <code>### صفحة 1</code>, maupun teks biasa tanpa penanda</div>
+        </div>
+
+        <div class="txt-import-fields">
+          <div class="field-group field-wide">
+            <label for="txtTitleInput">Judul Buku (opsional)</label>
+            <input type="text" id="txtTitleInput" placeholder="Otomatis dari nama file atau baris pertama teks" />
+          </div>
+          <div class="field-group field-wide">
+            <label for="txtPasteInput">Atau tempel teks .txt langsung di sini</label>
+            <textarea id="txtPasteInput" class="txt-paste-area" dir="rtl" lang="ar" rows="5" placeholder="---------- صفحة 1 ----------&#10;..."></textarea>
+          </div>
+        </div>
+
+        <div class="upload-actions">
+          <span id="txtImportStatusText" class="muted-sm">Langsung siap baca per bab/sub bab &amp; salin teks tanpa perlu API key.</span>
+          <div class="upload-btns">
+            <button id="btnImportTxt" class="btn btn-primary">Import .TXT &amp; Deteksi Bab</button>
+          </div>
         </div>
       </div>
     </section>

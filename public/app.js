@@ -339,6 +339,13 @@ async function openBook(bookId, pageNum = 1) {
     $('headerBookTitle').textContent = data.book.title;
     $('totalPagesLabel').textContent = `/ ${data.book.totalPages}`;
     $('jumpPageInput').max = data.book.totalPages;
+    const isTxtBook = data.book.sourceType === 'txt';
+    $('btnTogglePreview')?.classList.toggle('hidden', isTxtBook);
+    if (isTxtBook && state.showPreview) {
+      state.showPreview = false;
+      $('pdfPreviewPane')?.classList.add('hidden');
+      $('btnTogglePreview')?.classList.remove('active');
+    }
 
     updateProgressUI();
     renderSidebarBatches();
@@ -1537,6 +1544,23 @@ function wireEvents() {
   });
   $('btnDetectToc').addEventListener('click', () => detectToc($('tocDetectMode').value));
   $('btnEditToc').addEventListener('click', openTocEditor);
+  $('tabUploadPdf')?.addEventListener('click', () => setUploadMode('pdf'));
+  $('tabImportTxt')?.addEventListener('click', () => setUploadMode('txt'));
+  $('txtDropzone')?.addEventListener('click', () => $('txtFileInput').click());
+  $('txtDropzone')?.addEventListener('dragover', (e) => {
+    e.preventDefault();
+    $('txtDropzone').classList.add('dragover');
+  });
+  $('txtDropzone')?.addEventListener('dragleave', () => $('txtDropzone').classList.remove('dragover'));
+  $('txtDropzone')?.addEventListener('drop', (e) => {
+    e.preventDefault();
+    $('txtDropzone').classList.remove('dragover');
+    if (e.dataTransfer?.files?.[0]) setSelectedTxtFile(e.dataTransfer.files[0]);
+  });
+  $('txtFileInput')?.addEventListener('change', (e) => {
+    if (e.target.files?.[0]) setSelectedTxtFile(e.target.files[0]);
+  });
+  $('btnImportTxt')?.addEventListener('click', handleImportTxt);
   $('btnMultiCopy').addEventListener('click', copySelectedSections);
   $('btnMultiTxt').addEventListener('click', downloadSelectedSectionsTxt);
   $('btnMultiClear').addEventListener('click', clearSelectedSections);
@@ -1730,4 +1754,81 @@ function renderActivityLogs() {
     })
     .join('');
   list.innerHTML = html;
+}
+
+let selectedTxtFile = null;
+
+function setUploadMode(mode) {
+  const isTxt = mode === 'txt';
+  $('tabUploadPdf')?.classList.toggle('active', !isTxt);
+  $('tabImportTxt')?.classList.toggle('active', isTxt);
+  $('pdfUploadPane')?.classList.toggle('hidden', isTxt);
+  $('txtImportPane')?.classList.toggle('hidden', !isTxt);
+}
+
+function setSelectedTxtFile(file) {
+  selectedTxtFile = file;
+  $('txtDropzoneLabel').textContent = `File dipilih: ${file.name}`;
+  $('txtDropzoneSub').textContent = `${(file.size / 1024).toFixed(1)} KB — siap diimpor`;
+  if (!$('txtTitleInput').value.trim()) {
+    $('txtTitleInput').value = file.name.replace(/\.(txt|md)$/i, '').replace(/[_-]+/g, ' ').trim();
+  }
+}
+
+async function handleImportTxt() {
+  const btn = $('btnImportTxt');
+  const title = $('txtTitleInput').value.trim();
+  const pasted = $('txtPasteInput').value.trim();
+
+  if (!selectedTxtFile && !pasted) {
+    toast('Pilih file .txt atau tempel teks terlebih dahulu.', 'error');
+    return;
+  }
+
+  btn.disabled = true;
+  btn.textContent = 'Mengimpor...';
+  try {
+    let res;
+    if (selectedTxtFile) {
+      const fd = new FormData();
+      fd.append('file', selectedTxtFile);
+      if (title) fd.append('title', title);
+      res = await fetch('/api/books/import-txt', { method: 'POST', body: fd });
+    } else {
+      res = await fetch('/api/books/import-txt', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ title, text: pasted, filename: 'paste.txt' }),
+      });
+    }
+    const data = await res.json();
+    if (!res.ok) throw new Error(data.error || 'Gagal mengimpor .txt');
+
+    // Reset form
+    selectedTxtFile = null;
+    $('txtFileInput').value = '';
+    $('txtTitleInput').value = '';
+    $('txtPasteInput').value = '';
+    $('txtDropzoneLabel').textContent = 'Tarik & lepas file .txt di sini, atau klik untuk memilih';
+    $('txtDropzoneSub').innerHTML =
+      'Mendukung penanda <code>---------- صفحة 1 ----------</code>, <code>========== صفحة 1 ==========</code>, <code>### صفحة 1</code>, maupun teks biasa tanpa penanda';
+
+    const babCount = (data.toc?.items || []).filter((x) => x.level === 1).length;
+    const subCount = (data.toc?.items || []).filter((x) => x.level === 2).length;
+    toast(`Berhasil import ${data.book.totalPages} halaman (${babCount} bab, ${subCount} sub bab)!`, 'success');
+
+    await loadBooks();
+    state.showSidebar = true;
+    state.sidebarTab = 'toc';
+    await openBook(data.book.id);
+    if (state.showSidebar) {
+      $('readerSidebar')?.classList.remove('hidden');
+      $('btnToggleSidebar')?.classList.add('active');
+    }
+  } catch (err) {
+    toast(err.message, 'error');
+  } finally {
+    btn.disabled = false;
+    btn.textContent = 'Import .TXT & Deteksi Bab';
+  }
 }

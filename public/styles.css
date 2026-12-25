@@ -1603,3 +1603,33 @@ input:focus, select:focus, textarea:focus {
 body.hide-tech-log .activity-log-tech {
   display: none;
 }
+
+/* Upload PDF / Import .TXT Tabs */
+.upload-mode-tabs {
+  display: inline-flex;
+  gap: 4px;
+  padding: 4px;
+  background: var(--bg);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  margin-bottom: 16px;
+}
+.txt-import-fields {
+  margin-top: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+.txt-paste-area {
+  width: 100%;
+  font-family: var(--font-ar);
+  font-size: 16px;
+  line-height: 1.7;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: var(--bg);
+  color: var(--text);
+  resize: vertical;
+  min-height: 120px;
+}

@@ -40,6 +40,7 @@ import {
   extractMultiSectionContent,
   buildSafeFilename,
 } from './toc.js';
+import { createBookFromTxt } from './txtImporter.js';
 import { terminateTesseractPool } from './engines/tesseract.js';
 
 ensureDirs();
@@ -47,7 +48,7 @@ ensureDirs();
 const app = express();
 const PORT = Number(process.env.PORT) || 3456;
 
-app.use(express.json({ limit: '5mb' }));
+app.use(express.json({ limit: '50mb' }));
 app.use(express.static(PUBLIC_DIR));
 
 const upload = multer({
@@ -58,6 +59,19 @@ const upload = multer({
       file.mimetype === 'application/pdf' ||
       file.originalname.toLowerCase().endsWith('.pdf');
     cb(isPdf ? null : new Error('Hanya file PDF yang didukung.'), isPdf);
+  },
+});
+
+const uploadTxt = multer({
+  dest: path.join(os.tmpdir(), 'arab-pdf-uploads'),
+  limits: { fileSize: 100 * 1024 * 1024 },
+  fileFilter: (_req, file, cb) => {
+    const name = (file.originalname || '').toLowerCase();
+    const isTxt =
+      file.mimetype.startsWith('text/') ||
+      name.endsWith('.txt') ||
+      name.endsWith('.md');
+    cb(isTxt ? null : new Error('Hanya file .txt / teks yang didukung.'), isTxt);
   },
 });
 
@@ -282,10 +296,44 @@ app.post('/api/books/:id/pages/:pageNum/retranscribe', async (req, res) => {
   }
 });
 
+app.post('/api/books/import-txt', uploadTxt.single('file'), async (req, res) => {
+  const uploadedPath = req.file?.path;
+  try {
+    let rawText = '';
+    let originalFilename = 'import.txt';
+
+    if (uploadedPath) {
+      rawText = fs.readFileSync(uploadedPath, 'utf8');
+      originalFilename = Buffer.from(req.file.originalname || 'import.txt', 'latin1').toString('utf8');
+    } else if (typeof req.body?.text === 'string') {
+      rawText = req.body.text;
+      originalFilename = req.body.filename || 'import.txt';
+    } else {
+      return res.status(400).json({ error: 'Unggah file .txt atau tempel teks terlebih dahulu.' });
+    }
+
+    const result = await createBookFromTxt({
+      title: req.body?.title,
+      originalFilename,
+      rawText,
+    });
+    res.status(201).json(result);
+  } catch (err) {
+    res.status(400).json({ error: err.message });
+  } finally {
+    if (uploadedPath && fs.existsSync(uploadedPath)) {
+      fs.unlinkSync(uploadedPath);
+    }
+  }
+});
+
 app.get('/api/books/:id/pages/:pageNum/image', async (req, res) => {
   try {
     const meta = getBookMeta(req.params.id);
     if (!meta) return res.status(404).json({ error: 'Buku tidak ditemukan.' });
+    if (meta.sourceType === 'txt') {
+      return res.status(404).json({ error: 'Buku ini diimpor dari .txt (tidak memiliki preview PDF).' });
+    }
     const pageNum = Number(req.params.pageNum);
     const scale = Math.min(3.0, Math.max(1.0, Number(req.query.scale) || meta.options.renderScale || 2.0));
     const { buffer } = await renderPageToPng(meta.id, pageNum, { scale });

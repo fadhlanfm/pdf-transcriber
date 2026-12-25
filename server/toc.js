@@ -425,9 +425,23 @@ function detectFromHeadings(pages) {
       const level = classifyHeadingLevel(line, false);
       if (level === 0) continue;
 
+      // Stop scanning body headings once we reach a back-of-book TOC header
+      // so stacked-column web-scraped fihris pages never create duplicate entries.
+      const norm = normForMatch(line);
+      if (
+        p.page > pages.length * 0.6 &&
+        /^(فهرس\s+(الموضوعات|المحتويات|الكتاب)|المحتويات)$/.test(norm)
+      ) {
+        rawEntries.push({
+          title: cleanDisplayTitle(line),
+          startPage: p.page,
+          level: 1,
+        });
+        return rawEntries;
+      }
+
       // Combine with next short line if this line is just "المقدمة الثانية" or "الباب الأول"
       let title = line;
-      const norm = normForMatch(line);
       const isBareHeader =
         /^(ال)?(باب|فصل|مبحث|مطلب|فرع|مساله|مسألة|مقدمه|مقدمة|السبب)(\s+[\u0621-\u064A]+){0,2}$/.test(norm);
       if (isBareHeader && i + 1 < lines.length) {
