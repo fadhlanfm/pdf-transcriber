@@ -1,0 +1,26 @@
+{
+  "id": "book_1798159101279_72cd46",
+  "title": "turath 1025645 p1 347",
+  "originalFilename": "turath-1025645-p1-347.txt",
+  "sourceType": "txt",
+  "totalPages": 347,
+  "createdAt": "2026-12-25T00:38:21.281Z",
+  "updatedAt": "2026-12-25T00:38:22.146Z",
+  "status": "completed",
+  "options": {
+    "engine": "txt-import",
+    "workerCount": 1,
+    "batchSize": 10,
+    "concurrency": 1,
+    "renderScale": 2,
+    "startPage": 1,
+    "endPage": 347,
+    "keepHarakat": true
+  },
+  "stats": {
+    "completed": 347,
+    "failed": 0,
+    "processing": 0,
+    "pending": 0
+  }
+}

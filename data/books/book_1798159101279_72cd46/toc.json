@@ -1,0 +1,512 @@
+{
+  "source": "headings",
+  "pageOffset": 0,
+  "detectedAt": "2026-12-25T00:38:22.276Z",
+  "updatedAt": "2026-12-25T00:38:22.276Z",
+  "items": [
+    {
+      "id": "bab_1",
+      "title": "مقدمة :: إنَّ الحمد لله ، نحمده ، ونستعينه، ونستغفره ، ونعوذ بالله من شرور",
+      "level": 1,
+      "startPage": 5,
+      "endPage": 5,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_2",
+      "title": "المقدمة",
+      "level": 1,
+      "startPage": 6,
+      "endPage": 7,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_2_sub_1",
+      "title": "(\")",
+      "level": 2,
+      "startPage": 6,
+      "endPage": 7,
+      "manualEndPage": false,
+      "parentId": "bab_2"
+    },
+    {
+      "id": "bab_3",
+      "title": "المقدمة",
+      "level": 1,
+      "startPage": 8,
+      "endPage": 9,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_4",
+      "title": "الفصل الأول : في الفرق والتيارات الرافضة .",
+      "level": 1,
+      "startPage": 10,
+      "endPage": 10,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_5",
+      "title": "الفصل الثاني في الفرق والتيارات الباطنية .",
+      "level": 1,
+      "startPage": 10,
+      "endPage": 10,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_6",
+      "title": "الفصل الأول: الفرق والتيارات الرافضة",
+      "level": 1,
+      "startPage": 11,
+      "endPage": 11,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_7",
+      "title": "المبحث الأول : تعريف الرافضة لغة واصطلاحاً",
+      "level": 1,
+      "startPage": 11,
+      "endPage": 11,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_8",
+      "title": "المبحث الثاني : سبب تسميتهم بالرافضة",
+      "level": 1,
+      "startPage": 11,
+      "endPage": 11,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_9",
+      "title": "المبحث الثالث : أصول الرافضة ونشأتها",
+      "level": 1,
+      "startPage": 11,
+      "endPage": 11,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_10",
+      "title": "المبحث الرابع : أخطر معتقدات الرافضة",
+      "level": 1,
+      "startPage": 11,
+      "endPage": 11,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_11",
+      "title": "المبحث الخامس : أشهر فرق الرافضة",
+      "level": 1,
+      "startPage": 11,
+      "endPage": 11,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_12",
+      "title": "المبحث الأول: تعريف الرافضة لغة واصطلاحاً",
+      "level": 1,
+      "startPage": 12,
+      "endPage": 12,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_12_sub_1",
+      "title": "المطلب الأول : تعريف الرافضة لغة",
+      "level": 2,
+      "startPage": 12,
+      "endPage": 12,
+      "manualEndPage": false,
+      "parentId": "bab_12"
+    },
+    {
+      "id": "bab_12_sub_2",
+      "title": "المطلب الثاني : تعريف الرافضة اصطلاحاً",
+      "level": 2,
+      "startPage": 12,
+      "endPage": 12,
+      "manualEndPage": false,
+      "parentId": "bab_12"
+    },
+    {
+      "id": "bab_13",
+      "title": "المبحث الثاني",
+      "level": 1,
+      "startPage": 13,
+      "endPage": 15,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_13_sub_1",
+      "title": "سبب تسميتهم بالرافضة",
+      "level": 2,
+      "startPage": 13,
+      "endPage": 15,
+      "manualEndPage": false,
+      "parentId": "bab_13"
+    },
+    {
+      "id": "bab_14",
+      "title": "المبحث الثالث: أصول الرافضة ونشأتها",
+      "level": 1,
+      "startPage": 16,
+      "endPage": 18,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_15",
+      "title": "المبحث الرابع: اخطر معتقدات الرافضة",
+      "level": 1,
+      "startPage": 19,
+      "endPage": 37,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_15_sub_1",
+      "title": "(",
+      "level": 2,
+      "startPage": 27,
+      "endPage": 37,
+      "manualEndPage": false,
+      "parentId": "bab_15"
+    },
+    {
+      "id": "bab_16",
+      "title": "المبحث الخامس: أشهر فرق الرافضة",
+      "level": 1,
+      "startPage": 38,
+      "endPage": 48,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_17",
+      "title": "الفصل الثاني: الفرق والتيارات الباطنية",
+      "level": 1,
+      "startPage": 49,
+      "endPage": 49,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_18",
+      "title": "المبحث الأول : تعريف الباطنية لغة واصطلاحاً المبحث الثاني : سبب تسميتهم بالباطنية",
+      "level": 1,
+      "startPage": 49,
+      "endPage": 49,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_19",
+      "title": "المبحث الثالث : أصول الباطنية ونشأتها",
+      "level": 1,
+      "startPage": 49,
+      "endPage": 49,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_20",
+      "title": "المبحث الرابع : ضرر الباطنية على الإسلام والمسلمين",
+      "level": 1,
+      "startPage": 49,
+      "endPage": 49,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_21",
+      "title": "المبحث الخامس : طرق الباطنية في استجلاب الناس إلى باطلهم",
+      "level": 1,
+      "startPage": 49,
+      "endPage": 49,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_22",
+      "title": "المبحث السادس: أشهر فرق الباطنية ، وأخطر معتقداتهم .",
+      "level": 1,
+      "startPage": 49,
+      "endPage": 49,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_23",
+      "title": "المبحث الأول: تعريف الباطنية لغة واصطلاحاً",
+      "level": 1,
+      "startPage": 50,
+      "endPage": 50,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_23_sub_1",
+      "title": "المطلب الأول : تعريف الباطنية لغة",
+      "level": 2,
+      "startPage": 50,
+      "endPage": 50,
+      "manualEndPage": false,
+      "parentId": "bab_23"
+    },
+    {
+      "id": "bab_24",
+      "title": "المبحث الثاني",
+      "level": 1,
+      "startPage": 51,
+      "endPage": 53,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_24_sub_1",
+      "title": "سبب تسميتهم بالباطنية",
+      "level": 2,
+      "startPage": 51,
+      "endPage": 53,
+      "manualEndPage": false,
+      "parentId": "bab_24"
+    },
+    {
+      "id": "bab_25",
+      "title": "المبحث الثالث: اصول الباطنية ونشاتها",
+      "level": 1,
+      "startPage": 54,
+      "endPage": 58,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_26",
+      "title": "المبحث الرابع: ضرر الباطنية على الإسلام والمسلمين",
+      "level": 1,
+      "startPage": 59,
+      "endPage": 67,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_27",
+      "title": "المبحث الخامس: طرق الباطنية في استجلاب النَّاس",
+      "level": 1,
+      "startPage": 68,
+      "endPage": 80,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_28",
+      "title": "المبحث السادس: أشهر فرق الباطنية",
+      "level": 1,
+      "startPage": 81,
+      "endPage": 193,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_28_sub_1",
+      "title": "المطلب الأول: الإسماعيلية",
+      "level": 2,
+      "startPage": 83,
+      "endPage": 128,
+      "manualEndPage": false,
+      "parentId": "bab_28"
+    },
+    {
+      "id": "bab_28_sub_2",
+      "title": "المطلب الثاني النصيرية: النشأة ـ واخطر المعتقدات",
+      "level": 2,
+      "startPage": 129,
+      "endPage": 129,
+      "manualEndPage": false,
+      "parentId": "bab_28"
+    },
+    {
+      "id": "bab_28_sub_3",
+      "title": "المطلب إلى مسائل",
+      "level": 2,
+      "startPage": 129,
+      "endPage": 145,
+      "manualEndPage": false,
+      "parentId": "bab_28"
+    },
+    {
+      "id": "bab_28_sub_4",
+      "title": "موقف النصيرية المعاصرين من معتقد التناسخ",
+      "level": 2,
+      "startPage": 146,
+      "endPage": 158,
+      "manualEndPage": false,
+      "parentId": "bab_28"
+    },
+    {
+      "id": "bab_28_sub_5",
+      "title": "المطلب الثالث: الدروز",
+      "level": 2,
+      "startPage": 159,
+      "endPage": 161,
+      "manualEndPage": false,
+      "parentId": "bab_28"
+    },
+    {
+      "id": "bab_28_sub_6",
+      "title": "أصل المذهب الدرزي هم الإسماعيلية كما تقدم",
+      "level": 2,
+      "startPage": 162,
+      "endPage": 174,
+      "manualEndPage": false,
+      "parentId": "bab_28"
+    },
+    {
+      "id": "bab_28_sub_7",
+      "title": ": موقف الدروز من القرآن الكـ يُنكر الدروز القرآن الكريم ، ويعتقدون أنه فرية ، من قول",
+      "level": 2,
+      "startPage": 175,
+      "endPage": 190,
+      "manualEndPage": false,
+      "parentId": "bab_28"
+    },
+    {
+      "id": "bab_28_sub_8",
+      "title": "المطلب الرابع: البابية",
+      "level": 2,
+      "startPage": 191,
+      "endPage": 191,
+      "manualEndPage": false,
+      "parentId": "bab_28"
+    },
+    {
+      "id": "bab_28_sub_9",
+      "title": "المطلب إلى مسائل",
+      "level": 2,
+      "startPage": 191,
+      "endPage": 193,
+      "manualEndPage": false,
+      "parentId": "bab_28"
+    },
+    {
+      "id": "bab_29",
+      "title": "الباب (۱)",
+      "level": 1,
+      "startPage": 194,
+      "endPage": 207,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_29_sub_1",
+      "title": "موقف أتباعه من سجنه : قام أتباعه بعدما أمدتهم روسيا بأنواع",
+      "level": 2,
+      "startPage": 200,
+      "endPage": 207,
+      "manualEndPage": false,
+      "parentId": "bab_29"
+    },
+    {
+      "id": "bab_30",
+      "title": "خاتم",
+      "level": 1,
+      "startPage": 208,
+      "endPage": 212,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_31",
+      "title": "الباب (۲)",
+      "level": 1,
+      "startPage": 213,
+      "endPage": 230,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_31_sub_1",
+      "title": "المطلب الخامس: البهائية",
+      "level": 2,
+      "startPage": 217,
+      "endPage": 217,
+      "manualEndPage": false,
+      "parentId": "bab_31"
+    },
+    {
+      "id": "bab_31_sub_2",
+      "title": "المطلب إلى مسائل",
+      "level": 2,
+      "startPage": 217,
+      "endPage": 230,
+      "manualEndPage": false,
+      "parentId": "bab_31"
+    },
+    {
+      "id": "bab_32",
+      "title": "الكتاب الذي رجّح آية منه على كتب الأولين والآخرين",
+      "level": 1,
+      "startPage": 231,
+      "endPage": 288,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_32_sub_1",
+      "title": "موقف علماء المسلمين من البهائية",
+      "level": 2,
+      "startPage": 256,
+      "endPage": 258,
+      "manualEndPage": false,
+      "parentId": "bab_32"
+    },
+    {
+      "id": "bab_32_sub_2",
+      "title": "المطلب السادس: القاديانية",
+      "level": 2,
+      "startPage": 259,
+      "endPage": 288,
+      "manualEndPage": false,
+      "parentId": "bab_32"
+    },
+    {
+      "id": "bab_33",
+      "title": "الخاتمة وفيها أهم النتائج والتوصيات",
+      "level": 1,
+      "startPage": 289,
+      "endPage": 328,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_34",
+      "title": "الكتاب اللبناني صبحي الصالح.",
+      "level": 1,
+      "startPage": 329,
+      "endPage": 330,
+      "manualEndPage": false,
+      "parentId": null
+    },
+    {
+      "id": "bab_35",
+      "title": "فهرس الموضوعات",
+      "level": 1,
+      "startPage": 331,
+      "endPage": 347,
+      "manualEndPage": false,
+      "parentId": null
+    }
+  ]
+}
